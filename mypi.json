@@ -1,0 +1,521 @@
+{
+  "version": "2026-12-10",
+  "marca": {
+    "nombre": "Myper",
+    "cuenta": "Myper",
+    "colores": {
+      "azul": "#2563eb",
+      "oscuro": "#0b1a3d",
+      "intenso": "#1d4ed8",
+      "celeste": "#38bdf8"
+    },
+    "logo": "assets/ssoma_blanco.png",
+    "mypi": {
+      "ok": "assets/mypi_ok.webp",
+      "duda": "assets/mypi_duda.webp"
+    },
+    "web": "myper.com.pe/arma",
+    "avatar": "assets/avatar_myper.png"
+  },
+  "mensajes": {
+    "saludo": "¡Hola, *{nombre}*! 👋 Soy *Mypi*, de Myper.\nAyudamos a las empresas con su Seguridad y Salud, sus contratistas y su gente.\n\nArma tu Myper en 1 minuto 👇",
+    "botones": {
+      "armar": "Armar mi Myper",
+      "comercial": "Hablar con comercial"
+    },
+    "confirmar": "¿Confirmas tus datos? Toca el botón 👇",
+    "confirmado": "Confirmado",
+    "resumen": "¡Listo, *{nombre}*! 🙌 Esto es lo que armaste:",
+    "derivacion": "*{comercial}*, de nuestro equipo comercial, te escribe en unos minutos con una demo a tu medida.",
+    "derivacionFuera": "*{comercial}*, de nuestro equipo comercial, te escribe {cuando} a primera hora con una demo a tu medida.",
+    "comercialDirecto": "¡Claro! 🙌 Le aviso a *{comercial}* y te escribe en unos minutos.",
+    "comercialDirectoFuera": "¡Claro! 🙌 Le aviso a *{comercial}* y te escribe {cuando} a primera hora.",
+    "pasos": {
+      "1": "¿Qué quieres resolver hoy? Elige un producto.",
+      "2": "Marca los módulos que te interesan. ¡Luego los vemos en la demo!",
+      "3": "Cuéntame de tu empresa: así la demo se parece a tu operación.",
+      "revisa": "Revisa que todo esté bien y envíalo."
+    },
+    "otraVia": "¿Prefieres hablar con una persona?"
+  },
+  "productos": [
+    {
+      "id": "ssoma",
+      "nombre": "MYPER SSOMA",
+      "linea": "Seguridad y Salud en el Trabajo",
+      "sigla": "SST",
+      "modulos": [
+        {
+          "id": "iperc",
+          "nombre": "Matriz IPERC",
+          "linea": "Peligros, riesgos y controles por puesto y actividad",
+          "foto": "assets/modulos/iperc.jpg"
+        },
+        {
+          "id": "ats",
+          "nombre": "ATS",
+          "linea": "Análisis de trabajo seguro firmado en campo",
+          "foto": "assets/modulos/ats.jpg"
+        },
+        {
+          "id": "petar",
+          "nombre": "PETAR",
+          "linea": "Permisos de trabajos de alto riesgo",
+          "foto": "assets/modulos/petar.svg"
+        },
+        {
+          "id": "epp",
+          "nombre": "Gestión de EPP",
+          "linea": "Entregas firmadas, stock y renovaciones",
+          "foto": "assets/modulos/epp.jpg"
+        },
+        {
+          "id": "capacitaciones",
+          "nombre": "Capacitaciones",
+          "linea": "Programa anual, asistencia, firmas y certificados",
+          "foto": "assets/modulos/capacitaciones.jpg"
+        },
+        {
+          "id": "inspecciones",
+          "nombre": "Inspecciones",
+          "linea": "Checklists de equipos y lugares con hallazgos",
+          "foto": "assets/modulos/inspecciones.jpg"
+        },
+        {
+          "id": "accidentes",
+          "nombre": "Accidentes e Incidentes",
+          "linea": "Reporte, investigación y acciones correctivas",
+          "foto": "assets/modulos/accidentes.jpg"
+        },
+        {
+          "id": "seguimiento",
+          "nombre": "Matriz de Seguimiento",
+          "linea": "Todas las acciones de todos los módulos en un lugar",
+          "foto": "assets/modulos/seguimiento.svg"
+        },
+        {
+          "id": "programa",
+          "nombre": "Programa Anual SST",
+          "linea": "Actividades del año con su avance",
+          "foto": "assets/modulos/programa.svg"
+        },
+        {
+          "id": "salud",
+          "nombre": "Salud Ocupacional",
+          "linea": "Exámenes médicos, aptitud y descansos",
+          "foto": "assets/modulos/salud.svg"
+        },
+        {
+          "id": "documentos",
+          "nombre": "Matriz de Documentos",
+          "linea": "Procedimientos y políticas con sus versiones",
+          "foto": "assets/modulos/documentos.svg"
+        },
+        {
+          "id": "comite",
+          "nombre": "Comité SST",
+          "linea": "Miembros, reuniones y actas",
+          "foto": "assets/modulos/comite.svg"
+        },
+        {
+          "id": "auditorias",
+          "nombre": "Auditorías",
+          "linea": "Programa, hallazgos y no conformidades",
+          "foto": "assets/modulos/auditorias.svg"
+        },
+        {
+          "id": "equipos",
+          "nombre": "Equipos de Seguridad",
+          "linea": "Extintores, botiquines y equipos de emergencia",
+          "foto": "assets/modulos/equipos.svg"
+        },
+        {
+          "id": "simulacros",
+          "nombre": "Simulacros",
+          "linea": "Programación y evaluación de simulacros",
+          "foto": "assets/modulos/simulacros.svg"
+        },
+        {
+          "id": "monitoreo",
+          "nombre": "Monitoreo de Agentes",
+          "linea": "Ruido, polvo, iluminación y otros agentes",
+          "foto": "assets/modulos/monitoreo.svg"
+        },
+        {
+          "id": "estadisticas",
+          "nombre": "Estadísticas de Seguridad",
+          "linea": "Índices y registro de la R.M. 050",
+          "foto": "assets/modulos/estadisticas.svg"
+        },
+        {
+          "id": "flota",
+          "nombre": "Flota Vehicular",
+          "linea": "Vehículos, conductores y sus documentos",
+          "foto": "assets/modulos/flota.svg"
+        }
+      ]
+    },
+    {
+      "id": "gp",
+      "nombre": "MYPER GP",
+      "linea": "Contratistas y proveedores",
+      "sigla": "GP",
+      "modulos": [
+        {
+          "id": "homologacion",
+          "nombre": "Homologación de contratistas",
+          "linea": "Requisitos por empresa, trabajador y vehículo",
+          "foto": "assets/modulos/homologacion.svg"
+        },
+        {
+          "id": "portal",
+          "nombre": "Portal del proveedor",
+          "linea": "El contratista sube y renueva sus documentos",
+          "foto": "assets/modulos/portal.svg"
+        },
+        {
+          "id": "visitas",
+          "nombre": "Visitas",
+          "linea": "Ingreso de visitas y terceros a la sede",
+          "foto": "assets/modulos/visitas.svg"
+        },
+        {
+          "id": "dashboard",
+          "nombre": "Dashboard de proveedores",
+          "linea": "Quién está habilitado y qué vence",
+          "foto": "assets/modulos/dashboard.svg"
+        }
+      ]
+    },
+    {
+      "id": "gh",
+      "nombre": "MYPER GH",
+      "linea": "Gestión Humana",
+      "sigla": "GH",
+      "modulos": [
+        {
+          "id": "colaboradores",
+          "nombre": "Ficha del colaborador",
+          "linea": "Datos laborales y personales al día",
+          "foto": "assets/modulos/colaboradores.svg"
+        },
+        {
+          "id": "legajos",
+          "nombre": "Legajo digital",
+          "linea": "Documentos de cada colaborador en un solo lugar",
+          "foto": "assets/modulos/legajos.svg"
+        },
+        {
+          "id": "ausentismos",
+          "nombre": "Ausentismos",
+          "linea": "Licencias, permisos y descansos",
+          "foto": "assets/modulos/ausentismos.svg"
+        },
+        {
+          "id": "vacaciones",
+          "nombre": "Vacaciones",
+          "linea": "Solicitudes, aprobaciones y saldos",
+          "foto": "assets/modulos/vacaciones.svg"
+        },
+        {
+          "id": "capacitaciones_gh",
+          "nombre": "Capacitaciones",
+          "linea": "Cursos, evaluaciones y seguimiento",
+          "foto": "assets/modulos/capacitaciones_gh.svg"
+        },
+        {
+          "id": "asistencia",
+          "nombre": "Control de asistencia",
+          "linea": "Marcaciones y horas trabajadas",
+          "foto": "assets/modulos/asistencia.svg"
+        },
+        {
+          "id": "portal_trabajador",
+          "nombre": "Portal del trabajador",
+          "linea": "Cada colaborador ve y pide lo suyo",
+          "foto": "assets/modulos/portal_trabajador.svg"
+        }
+      ]
+    },
+    {
+      "id": "medida",
+      "nombre": "Desarrollo a medida",
+      "linea": "Una app o sistema hecho para tu empresa",
+      "sigla": "</>",
+      "modulos": []
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "rubro",
+      "titulo": "¿A qué se dedica tu empresa?",
+      "tipo": "una",
+      "ops": [
+        {
+          "v": "mineria",
+          "t": "Minería",
+          "ic": "⛏️"
+        },
+        {
+          "v": "construccion",
+          "t": "Construcción",
+          "ic": "🏗️"
+        },
+        {
+          "v": "energia",
+          "t": "Energía",
+          "ic": "⚡"
+        },
+        {
+          "v": "agro",
+          "t": "Agroindustria",
+          "ic": "🌱"
+        },
+        {
+          "v": "manufactura",
+          "t": "Manufactura",
+          "ic": "🏭"
+        },
+        {
+          "v": "pesca",
+          "t": "Pesca",
+          "ic": "🐟"
+        },
+        {
+          "v": "logistica",
+          "t": "Transporte y logística",
+          "ic": "🚚"
+        },
+        {
+          "v": "servicios",
+          "t": "Servicios",
+          "ic": "💼"
+        }
+      ]
+    },
+    {
+      "id": "tamano",
+      "titulo": "¿Cuántos trabajadores tienen?",
+      "tipo": "una",
+      "ops": [
+        {
+          "v": "1-20",
+          "t": "1 a 20",
+          "s": "Equipo pequeño"
+        },
+        {
+          "v": "21-100",
+          "t": "21 a 100",
+          "s": "Empresa mediana"
+        },
+        {
+          "v": "101-500",
+          "t": "101 a 500",
+          "s": "Empresa grande"
+        },
+        {
+          "v": "500+",
+          "t": "Más de 500",
+          "s": "Varias operaciones"
+        }
+      ]
+    },
+    {
+      "id": "riesgo",
+      "titulo": "¿Qué trabajos de alto riesgo realizan?",
+      "tipo": "varias",
+      "para": [
+        "ssoma"
+      ],
+      "exclusiva": "ninguno",
+      "ops": [
+        {
+          "v": "altura",
+          "t": "En altura"
+        },
+        {
+          "v": "caliente",
+          "t": "En caliente"
+        },
+        {
+          "v": "confinado",
+          "t": "Espacio confinado"
+        },
+        {
+          "v": "electrico",
+          "t": "Eléctrico"
+        },
+        {
+          "v": "izaje",
+          "t": "Izaje de cargas"
+        },
+        {
+          "v": "excavacion",
+          "t": "Excavación"
+        },
+        {
+          "v": "ninguno",
+          "t": "Ninguno"
+        }
+      ]
+    },
+    {
+      "id": "dolor",
+      "titulo": "En Seguridad y Salud, ¿qué es lo que más te cuesta hoy?",
+      "tipo": "varias",
+      "max": 3,
+      "para": [
+        "ssoma"
+      ],
+      "ops": [
+        {
+          "v": "accidentes",
+          "t": "Accidentes e investigaciones"
+        },
+        {
+          "v": "capacitaciones",
+          "t": "Capacitaciones y sus firmas"
+        },
+        {
+          "v": "epp",
+          "t": "Entrega de EPP"
+        },
+        {
+          "v": "permisos",
+          "t": "ATS y permisos de trabajo"
+        },
+        {
+          "v": "inspecciones",
+          "t": "Inspecciones"
+        },
+        {
+          "v": "sunafil",
+          "t": "Fiscalización SUNAFIL"
+        },
+        {
+          "v": "indicadores",
+          "t": "Indicadores para gerencia"
+        },
+        {
+          "v": "iperc",
+          "t": "Matriz IPERC"
+        }
+      ]
+    },
+    {
+      "id": "dolor_gp",
+      "titulo": "Con tus contratistas, ¿qué es lo que más te cuesta hoy?",
+      "tipo": "varias",
+      "max": 3,
+      "para": [
+        "gp"
+      ],
+      "ops": [
+        {
+          "v": "homologar",
+          "t": "Homologar contratistas"
+        },
+        {
+          "v": "vencimientos",
+          "t": "Documentos que vencen"
+        },
+        {
+          "v": "ingreso",
+          "t": "Controlar el ingreso a la sede"
+        },
+        {
+          "v": "vehiculos",
+          "t": "Documentos de vehículos"
+        }
+      ]
+    },
+    {
+      "id": "dolor_gh",
+      "titulo": "Con tu gente, ¿qué es lo que más te cuesta hoy?",
+      "tipo": "varias",
+      "max": 3,
+      "para": [
+        "gh"
+      ],
+      "ops": [
+        {
+          "v": "legajos",
+          "t": "Legajos en papel"
+        },
+        {
+          "v": "vacaciones",
+          "t": "Vacaciones y saldos"
+        },
+        {
+          "v": "ausentismos",
+          "t": "Ausentismos"
+        },
+        {
+          "v": "asistencia",
+          "t": "Control de asistencia"
+        }
+      ]
+    },
+    {
+      "id": "rol",
+      "titulo": "¿Cuál es tu rol?",
+      "tipo": "una",
+      "ops": [
+        {
+          "v": "gerente",
+          "t": "Gerente o dueño"
+        },
+        {
+          "v": "sst",
+          "t": "Jefe o Responsable SST"
+        },
+        {
+          "v": "supervisor",
+          "t": "Supervisor"
+        },
+        {
+          "v": "rrhh",
+          "t": "Recursos humanos"
+        },
+        {
+          "v": "medico",
+          "t": "Médico ocupacional"
+        },
+        {
+          "v": "logistica",
+          "t": "Logística o compras",
+          "para": [
+            "gp"
+          ]
+        }
+      ]
+    }
+  ],
+  "comerciales": [
+    {
+      "nombre": "Kelly",
+      "correo": "comercial1@myper.com.pe"
+    },
+    {
+      "nombre": "Nicole",
+      "correo": "comercial2@myper.com.pe"
+    }
+  ],
+  "derivacion": "turnos",
+  "horario": {
+    "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "desde": "09:00",
+    "hasta": "18:00",
+    "zona": "America/Lima"
+  },
+  "tryme": {
+    "nota": "Las respuestas de «Tu empresa» se guardan con el prospecto. Solo si Myper lo aprueba se le crea su Try Me con ellas; Mypi no ofrece la prueba."
+  },
+  "consentimiento": "Acepto que Myper me escriba por este WhatsApp y use mis respuestas para preparar mi demo (Ley 29733)."
+}

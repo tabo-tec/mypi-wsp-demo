@@ -1,0 +1,205 @@
+/* =====================================================================
+   SIMULACIÓN · MYPI EN WHATSAPP (opción B: mini web de Myper) · 10/12/2026
+   Lee todo de ../mypi.json: productos, módulos, preguntas (las del Try Me), textos de Mypi y comerciales.
+   Dos capas en el celular: el chat de WhatsApp y la mini web (3 pasos + «Revisa»). La mini web se crea UNA vez al
+   abrirla y después solo cambia su contenido: así no vuelve a subir desde abajo con cada clic (pedido de Omar).
+   Las respuestas de «Tu empresa» (las del Try Me) se guardan con el prospecto; el Try Me solo se crea si Myper lo
+   aprueba, por eso Mypi no lo ofrece.
+   Pruebas: node tools/pruebas.mjs sim · Hora simulada: ?hora=20:00&dia=5 (1 = lunes).
+   ===================================================================== */
+(function () {
+  'use strict';
+  var J = null, E = null, tel = document.getElementById('tel'), capaChat = null, capaWeb = null;
+  var PERFIL = { nombre: 'Andrés', celular: '+51 987 654 321' };   // lo que WhatsApp le pasa al bot del perfil del prospecto
+  var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PROSPECTOS = [];   // los prospectos enviados (en el bot real van a la base y al aviso de comercial)
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function url(r) { return "url('../" + String(r).replace(/['"()\\]/g, '') + "')"; }
+  // formato de WhatsApp: *negrita* y saltos de línea
+  function wa(t) { return esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+  function hora() { var q = /[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search), d = new Date(); return q ? (+q[1]) * 60 + (+q[2]) : d.getHours() * 60 + d.getMinutes(); }
+  function hoyDia() { var q = /[?&]dia=(\d)/.exec(location.search), d = new Date().getDay(); return q ? +q[1] : (d === 0 ? 7 : d); }
+  function hhmm(x) { var p = String(x).split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function reloj() { var m = hora(); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  // ¿comercial atiende ahora? Si no, «mañana» o «el lunes»
+  function cuandoAtiende() {
+    var H = J.horario, d = hoyDia(), m = hora();
+    if (H.dias.indexOf(d) >= 0 && m >= hhmm(H.desde) && m < hhmm(H.hasta)) return null;
+    var sig = (m < hhmm(H.desde) && H.dias.indexOf(d) >= 0) ? d : d % 7 + 1;
+    while (H.dias.indexOf(sig) < 0) sig = sig % 7 + 1;
+    return sig === d ? 'hoy' : (sig === d % 7 + 1 ? 'mañana' : 'el lunes');
+  }
+  // por turnos: cada prospecto nuevo va al siguiente comercial (con respaldo en memoria si el navegador bloquea el almacenamiento)
+  var turnoMem = 0;
+  function siguienteComercial() {
+    var n = turnoMem; try { n = +localStorage.getItem('mypi_turno') || turnoMem; } catch (e) { }
+    turnoMem = n + 1;
+    try { localStorage.setItem('mypi_turno', String(n + 1)); } catch (e) { }
+    return J.comerciales[n % J.comerciales.length];
+  }
+  function txt(clave, extra) {
+    var s = J.mensajes[clave] || '', v = Object.assign({ nombre: PERFIL.nombre }, extra || {});
+    return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; });
+  }
+  function prod(id) { return J.productos.filter(function (p) { return p.id === id; })[0]; }
+  function preguntasVisibles() {
+    var vale = function (para) { return !para || para.indexOf(E.prod) >= 0; };
+    return J.preguntas.filter(function (q) { return vale(q.para); })
+      .map(function (q) { return Object.assign({}, q, { ops: q.ops.filter(function (o) { return vale(o.para); }) }); });
+  }
+  function nuevo() { return { vista: 'chat', paso: 1, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false }; }
+
+  /* ---------- el chat ---------- */
+  function agregar(m, demora) {
+    if (!demora || reducir) { E.msgs.push(m); pintarChat(); return; }
+    var conv = E; E.escribiendo = true; pintarChat();
+    // si se empezó de nuevo mientras Mypi escribía, el mensaje es de la conversación anterior: se descarta
+    setTimeout(function () { if (E !== conv) return; E.escribiendo = false; E.msgs.push(m); pintarChat(); }, demora);
+  }
+  function burbuja(m) {
+    if (m.de === 'yo') return '<div class="b yo">' + wa(m.t) + '<span class="h">' + reloj() + ' ✓✓</span></div>';
+    var img = m.img ? '<div class="b-img" style="background-image:' + url(m.img) + '"></div>' : '';
+    var tarjeta = m.tarjeta ? '<div class="tarj"><div class="tarj-h"><b>' + esc(m.tarjeta.titulo) + '</b><small>' + esc(m.tarjeta.sub) + '</small></div><div class="tarj-c">' + m.tarjeta.filas.map(function (f) { return '<div>' + esc(f) + '</div>'; }).join('') + '</div></div>' : '';
+    var btns = m.botones && m.botones.length ? '<div class="b-btns">' + m.botones.map(function (b) { return '<button type="button" data-q="' + esc(b.q) + '"' + (b.usado ? ' disabled' : '') + '>' + esc(b.t) + '</button>'; }).join('') + '</div>' : '';
+    return '<div class="b-grupo">' + (tarjeta || '<div class="b">' + img + wa(m.t) + '<span class="h">' + reloj() + '</span></div>') + (tarjeta && m.t ? '<div class="b">' + wa(m.t) + '<span class="h">' + reloj() + '</span></div>' : '') + btns + '</div>';
+  }
+  function pintarChat() {
+    capaChat.innerHTML = '<div class="wa-top"><span class="wa-atras">‹</span><span class="av" style="background-image:' + url(J.marca.avatar) + '"></span><div class="wa-n"><b>' + esc(J.marca.cuenta) + '</b><small>' + (E.escribiendo ? 'escribiendo…' : 'cuenta de empresa') + '</small></div><span class="wa-ics">📹 📞</span></div>'
+      + '<div class="chat"><div class="dia">Hoy</div><div class="cifrado">🔒 Los mensajes están cifrados de extremo a extremo.</div>' + E.msgs.map(burbuja).join('')
+      + (E.escribiendo ? '<div class="b escribiendo"><i></i><i></i><i></i></div>' : '') + '</div>'
+      + '<div class="wa-pie"><span>😊</span><div class="wa-in">Mensaje</div><span class="wa-mic">🎤</span></div>';
+    var ch = capaChat.querySelector('.chat'); ch.scrollTop = ch.scrollHeight;
+  }
+
+  /* ---------- la mini web ---------- */
+  function mypiDice(t) { return '<div class="mypi-dice"><span class="mypi-mini" style="background-image:' + url(J.marca.mypi.ok) + '"></span><p>' + esc(t) + '</p></div>'; }
+  function campoErr(k) { return E.err[k] ? '<div class="err">' + esc(E.err[k]) + '</div>' : ''; }
+  function paso1() {
+    return '<h2>¿Qué quieres resolver hoy?</h2><p class="lead">Elige un producto.</p>' + mypiDice(J.mensajes.pasos['1'])
+      + J.productos.map(function (p) { var on = E.prod === p.id;
+        return '<button type="button" class="pc' + (on ? ' on' : '') + '" data-q="elegir:' + esc(p.id) + '"><span class="pc-ic">' + esc(p.sigla) + '</span><span class="pc-t"><b>' + esc(p.nombre) + '</b><small>' + esc(p.linea) + (p.modulos.length ? ' · ' + p.modulos.length + ' módulos' : '') + '</small></span><span class="pc-ck">' + (on ? '✓' : '') + '</span></button>'; }).join('');
+  }
+  function paso2() {
+    var p = prod(E.prod);
+    if (!p.modulos.length) return '<h2>Cuéntanos qué necesitas</h2><p class="lead">' + esc(p.nombre) + '</p>' + mypiDice(J.mensajes.pasos['2'])
+      + '<div class="campo"><textarea data-campo="medida" rows="4" placeholder="Ej.: una app para registrar las inspecciones de nuestras unidades">' + esc(E.medida) + '</textarea>' + campoErr('medida') + '</div>';
+    return '<h2>Elige tus módulos</h2><p class="lead">' + esc(p.nombre) + ' · <span class="cuenta">' + E.mods.length + ' de ' + p.modulos.length + '</span></p>' + mypiDice(J.mensajes.pasos['2'])
+      + '<div class="mods">' + p.modulos.map(function (m) { var on = E.mods.indexOf(m.id) >= 0;
+        return '<button type="button" class="md' + (on ? ' on' : '') + '" data-q="mod:' + esc(p.id) + ':' + esc(m.id) + '" title="' + esc(m.linea) + '"><span class="md-f" style="background-image:' + url(m.foto) + '"></span><span class="md-t">' + esc(m.nombre) + '</span><span class="md-ck">' + (on ? '✓' : '') + '</span></button>'; }).join('') + '</div>';
+  }
+  function opcion(q, o) {
+    var v = E.resp[q.id], on = q.tipo === 'una' ? v === o.v : (v || []).indexOf(o.v) >= 0;
+    return '<button type="button" class="tj' + (on ? ' on' : '') + (o.ic ? ' tj-ic' : '') + '" data-q="op:' + esc(q.id) + ':' + esc(o.v) + '">' + (o.ic ? '<span class="tj-i">' + esc(o.ic) + '</span>' : '') + '<span class="tj-t">' + esc(o.t) + '</span>' + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + '</button>';
+  }
+  function paso3() {
+    return '<h2>Cuéntanos de tu empresa</h2><p class="lead">Solo toca tus respuestas.</p>' + mypiDice(J.mensajes.pasos['3'])
+      + preguntasVisibles().map(function (q) {
+        var sub = q.tipo === 'varias' ? (q.max ? 'Hasta ' + q.max : 'Puedes marcar varios') : '';
+        var clave = q.id === 'riesgo';   // lo que más pesa para preparar la demo (pedido de Omar)
+        return '<div class="preg' + (clave ? ' preg-clave' : '') + '" data-preg="' + esc(q.id) + '"><label>' + (clave ? '<span class="clave">Clave</span>' : '') + esc(q.titulo) + (sub ? ' <small>' + sub + '</small>' : '') + '</label><div class="tjs tjs-' + (q.id === 'rubro' ? '4' : '2') + '">' + q.ops.map(function (o) { return opcion(q, o); }).join('') + '</div>' + campoErr(q.id) + '</div>';
+      }).join('');
+  }
+  function resumen() {
+    var p = prod(E.prod), filas = [];
+    var ms = E.mods.map(function (m) { return p.modulos.filter(function (x) { return x.id === m; })[0].nombre; });
+    filas.push(['📦', p.nombre + (ms.length ? ': ' + ms.join(', ') : (E.medida ? ': ' + E.medida : ''))]);
+    preguntasVisibles().forEach(function (q) { var v = E.resp[q.id]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) return;
+      var t = (Array.isArray(v) ? v : [v]).map(function (x) { return (q.ops.filter(function (o) { return o.v === x; })[0] || {}).t; }).filter(Boolean).join(', ');
+      if (t) filas.push([{ rubro: '🏭', tamano: '👷', riesgo: '⚠️', rol: '👤' }[q.id] || '😓', t]); });
+    return filas;
+  }
+  function revisa() {
+    return '<h2>Revisa tu Myper</h2><p class="lead">Si todo está bien, envíalo.</p>' + mypiDice(J.mensajes.pasos.revisa)
+      + '<div class="rev">' + resumen().map(function (f) { return '<div><span>' + f[0] + '</span>' + esc(f[1]) + '</div>'; }).join('') + '</div>'
+      + '<div class="campo campo-ley"><label class="ley"><input type="checkbox" data-campo="consiento"' + (E.consiento ? ' checked' : '') + '><span>' + esc(J.consentimiento) + '</span></label>' + campoErr('consiento') + '</div>';
+  }
+  function abrirWeb() {
+    capaWeb.innerHTML = '<div class="web' + (reducir ? '' : ' abre') + '"><div class="web-url"><button type="button" data-q="cerrar" aria-label="Cerrar">✕</button><span>🔒 ' + esc(J.marca.web) + '</span><span>⋮</span></div>'
+      + '<div class="web-scroll"><div class="web-h"><span class="logo" style="background-image:' + url(J.marca.logo) + '"></span><span class="paso-n"></span></div><div class="prog"><i></i><i></i><i></i></div><div class="aviso-z"></div><div class="web-c"></div></div><div class="web-pie"></div></div>';
+  }
+  // Solo cambia el contenido: la mini web no se vuelve a crear (no vuelve a subir) y no pierde el desplazamiento.
+  function pintarWeb(cambioDePaso) {
+    if (E.vista !== 'web') { capaWeb.innerHTML = ''; return; }
+    if (!capaWeb.querySelector('.web')) { abrirWeb(); cambioDePaso = true; }
+    var w = capaWeb.querySelector('.web'), n = E.paso === 'revisa' ? 3 : +E.paso;
+    var pn = w.querySelector('.paso-n'); pn.setAttribute('data-paso', E.paso); pn.textContent = E.paso === 'revisa' ? 'Revisión' : 'Paso ' + E.paso + ' de 3';
+    [].forEach.call(w.querySelectorAll('.prog i'), function (i, k) { i.className = k < n ? 'on' : ''; });
+    w.querySelector('.aviso-z').innerHTML = E.aviso ? '<div class="aviso">' + esc(E.aviso) + '</div>' : '';
+    var c = w.querySelector('.web-c');
+    c.innerHTML = E.paso === 1 ? paso1() : E.paso === 2 ? paso2() : E.paso === 3 ? paso3() : revisa();
+    if (cambioDePaso && !reducir) { c.classList.remove('entra'); void c.offsetWidth; c.classList.add('entra'); w.querySelector('.web-scroll').scrollTop = 0; }
+    w.querySelector('.web-pie').innerHTML = E.paso === 'revisa' ? '<button type="button" class="w-atras" data-q="atras">← Atrás</button><button type="button" class="w-sig" data-q="enviar">Enviar ✓</button>'
+      : (E.paso > 1 ? '<button type="button" class="w-atras" data-q="atras">← Atrás</button>' : '<span></span>') + '<button type="button" class="w-sig" data-q="sig">Siguiente →</button>';
+  }
+
+  /* ---------- validación de cada paso ---------- */
+  function validar() {
+    E.err = {}; E.aviso = '';
+    if (E.paso === 1 && !E.prod) E.aviso = 'Elige un producto para seguir.';
+    if (E.paso === 2) { if (prod(E.prod).modulos.length) { if (!E.mods.length) E.aviso = 'Marca al menos un módulo.'; } else if (!E.medida.trim()) E.err.medida = 'Cuéntanos en una línea qué necesitas.'; }
+    if (E.paso === 3) preguntasVisibles().forEach(function (q) { var v = E.resp[q.id]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) E.err[q.id] = 'Elige una opción.'; });
+    if (E.paso === 'revisa' && !E.consiento) E.err.consiento = 'Para escribirte necesitamos tu autorización.';
+    return !E.aviso && !Object.keys(E.err).length;
+  }
+  // el prospecto enviado: lo que recibe comercial; las respuestas del Try Me quedan guardadas, sin crear la prueba
+  function guardarProspecto() {
+    var r = {}; preguntasVisibles().forEach(function (q) { if (E.resp[q.id] != null) r[q.id] = E.resp[q.id]; });
+    var pr = { fecha: new Date().toISOString(), nombre: PERFIL.nombre, celular: PERFIL.celular, producto: E.prod, modulos: E.mods.slice(), medida: E.medida, respuestas: r, comercial: E.comercial.nombre, tryme: 'pendiente' };
+    PROSPECTOS.unshift(pr);
+    try { var L = JSON.parse(localStorage.getItem('mypi_prospectos') || '[]'); L.unshift(pr); localStorage.setItem('mypi_prospectos', JSON.stringify(L.slice(0, 50))); } catch (e) { }
+  }
+
+  /* ---------- acciones ---------- */
+  function accion(a) {
+    var p = a.split(':');
+    if (a === 'tema') { var t = document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro'; document.documentElement.setAttribute('data-tema', t); try { localStorage.setItem('mypi_tema', t); } catch (e) { } return; }
+    if (a === 'reiniciar') { iniciar(); return; }
+    if (a === 'armar') { if (!E.abrioWeb) { E.msgs.push({ de: 'yo', t: J.mensajes.botones.armar }); pintarChat(); } E.abrioWeb = true; E.vista = 'web'; pintarWeb(true); return; }   // el botón con enlace se puede volver a tocar
+    if (a === 'comercial') { marcarUsado('comercial'); derivar(true); return; }
+    if (a === 'cerrar') { E.vista = 'chat'; pintarWeb(); return; }
+    if (p[0] === 'elegir') { if (E.prod !== p[1]) { E.prod = p[1]; E.mods = []; E.medida = ''; E.resp = {}; } E.aviso = ''; pintarWeb(); return; }   // un producto a la vez
+    if (p[0] === 'mod') { var j = E.mods.indexOf(p[2]); if (j >= 0) E.mods.splice(j, 1); else E.mods.push(p[2]); E.aviso = ''; pintarWeb(); return; }
+    if (p[0] === 'op') {
+      var q = J.preguntas.filter(function (x) { return x.id === p[1]; })[0], v = p[2];
+      if (q.tipo === 'una') E.resp[q.id] = v;
+      else { var R = (E.resp[q.id] || []).slice(), k = R.indexOf(v);
+        if (k >= 0) R.splice(k, 1); else if (q.exclusiva === v) R = [v]; else { R = R.filter(function (x) { return x !== q.exclusiva; }); if (!q.max || R.length < q.max) R.push(v); }
+        E.resp[q.id] = R; }
+      delete E.err[q.id]; pintarWeb(); return;
+    }
+    if (a === 'sig') { var ok = validar(); if (ok) E.paso = E.paso === 3 ? 'revisa' : E.paso + 1; pintarWeb(ok); if (!ok) { var x = capaWeb.querySelector('.err, .aviso'); if (x && x.scrollIntoView) x.scrollIntoView({ block: 'center', behavior: reducir ? 'auto' : 'smooth' }); } return; }
+    if (a === 'atras') { E.err = {}; E.aviso = ''; E.paso = E.paso === 'revisa' ? 3 : Math.max(1, E.paso - 1); pintarWeb(true); return; }
+    if (a === 'enviar') { if (!validar()) { pintarWeb(); return; } marcarUsado('armar'); E.vista = 'chat'; pintarWeb(); pintarChat(); agregar({ de: 'bot', t: J.mensajes.confirmar, botones: [{ q: 'confirmar', t: '✅ ' + J.mensajes.confirmado }] }, 500); return; }
+    if (a === 'confirmar') { marcarUsado('confirmar'); E.msgs.push({ de: 'yo', t: '✅ ' + J.mensajes.confirmado }); derivar(false); return; }
+  }
+  function marcarUsado(q) { E.msgs.forEach(function (m) { (m.botones || []).forEach(function (b) { if (b.q === q) b.usado = true; }); }); }
+  function derivar(directo) {
+    if (!E.comercial) E.comercial = siguienteComercial();
+    var cuando = cuandoAtiende(), nom = E.comercial.nombre;
+    if (directo) { E.msgs.push({ de: 'yo', t: J.mensajes.botones.comercial }); agregar({ de: 'bot', t: txt(cuando ? 'comercialDirectoFuera' : 'comercialDirecto', { comercial: nom, cuando: cuando }) }, 600); return; }
+    guardarProspecto();
+    var filas = resumen().map(function (f) { return f[0] + ' ' + f[1]; });
+    agregar({ de: 'bot', tarjeta: { titulo: 'Tu Myper', sub: txt('resumen').replace(/\*/g, ''), filas: filas }, t: txt(cuando ? 'derivacionFuera' : 'derivacion', { comercial: nom, cuando: cuando }) }, 600);
+  }
+
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-q]'); if (!b || b.disabled || !J) return; accion(b.getAttribute('data-q')); });
+  document.addEventListener('input', function (ev) { var el = ev.target.closest('[data-campo="medida"]'); if (el && E) { E.medida = el.value; } });
+  document.addEventListener('change', function (ev) { var el = ev.target.closest('[data-campo="consiento"]'); if (el && E) { E.consiento = el.checked; if (E.err.consiento) { delete E.err.consiento; pintarWeb(); } } });
+
+  function iniciar() {
+    E = nuevo();
+    tel.innerHTML = '<div class="capa-chat"></div><div class="capa-web"></div>';
+    capaChat = tel.querySelector('.capa-chat'); capaWeb = tel.querySelector('.capa-web');
+    E.msgs.push({ de: 'yo', t: 'Hola, quiero información de Myper' });
+    // la API de WhatsApp lleva UN botón con enlace por mensaje: el saludo trae «Armar mi Myper» y un segundo mensaje, «Hablar con comercial»
+    E.msgs.push({ de: 'bot', img: J.marca.mypi.ok, t: txt('saludo'), botones: [{ q: 'armar', t: '🔗 ' + J.mensajes.botones.armar }] });
+    E.msgs.push({ de: 'bot', t: J.mensajes.otraVia, botones: [{ q: 'comercial', t: '💬 ' + J.mensajes.botones.comercial }] });
+    pintarChat(); pintarWeb();
+  }
+  // data-vista del celular sigue a la capa visible (lo usan las pruebas)
+  new MutationObserver(function () { if (E) tel.setAttribute('data-vista', E.vista); }).observe(tel, { childList: true, subtree: true });
+  window.MypiSim = { estado: function () { return E; }, reiniciar: function () { if (J) iniciar(); }, prospectos: function () { return PROSPECTOS.slice(); } };
+  fetch('../mypi.json').then(function (r) { return r.json(); }).then(function (j) { J = j; iniciar(); })
+    .catch(function () { tel.innerHTML = '<div class="falla">No se pudo leer mypi.json. Abre la simulación desde un servidor (no con doble clic).</div>'; });
+})();
