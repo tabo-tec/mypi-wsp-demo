@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Myper">
 <meta name="theme-color" content="#f0f2f5">
 <title>Mypi en WhatsApp · simulación</title>
 <script>try{ var t=localStorage.getItem('mypi_tema'); if(t) document.documentElement.setAttribute('data-tema', t); }catch(e){}</script>
+<link rel="apple-touch-icon" href="../assets/icono_180.png">
+<link rel="icon" type="image/png" href="../assets/icono_192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -16,7 +20,7 @@
   <section class="intro">
     <div class="intro-tag">Simulación · solo para mostrar</div>
     <h1>Mypi atiende a tus prospectos por WhatsApp</h1>
-    <p>El prospecto escribe, Mypi lo saluda y le abre una mini web de Myper con 3 pasos: producto, módulos y su empresa. Vuelve al chat, confirma y comercial lo recibe <b>ya calificado</b>.</p>
+    <p>El prospecto escribe, Mypi lo saluda y le abre una mini web de Myper con 4 pasos: producto, módulos, su empresa y a quién le enviamos su Myper (nombre y correo). Vuelve al chat, confirma y comercial lo recibe <b>ya calificado</b>.</p>
     <ol class="intro-pasos">
       <li>Toca <b>«Armar mi Myper»</b> en el chat.</li>
       <li>Elige productos y módulos, cuéntale de tu empresa.</li>
@@ -26,7 +30,7 @@
       <button type="button" class="btn" data-q="reiniciar">↺ Empezar de nuevo</button>
       <button type="button" class="btn btn-ghost" data-q="tema" aria-label="Cambiar entre modo claro y oscuro"><span class="ic-sol">☀️ Claro</span><span class="ic-luna">🌙 Oscuro</span></button>
     </div>
-    <p class="intro-nota">Todo lo que dice Mypi, los productos, módulos y preguntas sale de <code>mypi.json</code>. Los datos son de ejemplo.</p>
+    <p class="intro-nota">Todo lo que dice Mypi, los productos, módulos, preguntas y respuestas se lee de un enlace: <a class="fuente" id="fuente" target="_blank" rel="noopener"></a>. Escribe lo que quieras en el chat. Los datos son de ejemplo.</p>
   </section>
   <section class="cel-caja">
     <div class="cel"><div class="cel-isla"></div><div id="tel" data-vista="chat"></div></div>

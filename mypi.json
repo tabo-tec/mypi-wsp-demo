@@ -18,7 +18,7 @@
     "avatar": "assets/avatar_myper.png"
   },
   "mensajes": {
-    "saludo": "¡Hola, *{nombre}*! 👋 Soy *Mypi*, de Myper.\nAyudamos a las empresas con su Seguridad y Salud, sus contratistas y su gente.\n\nArma tu Myper en 1 minuto 👇",
+    "saludo": "¡Hola! 👋 Soy *Mypi*, de Myper.\nAyudamos a las empresas con su Seguridad y Salud, sus contratistas y su gente.\n\nArma tu Myper en 1 minuto, sin compromiso 👇",
     "botones": {
       "armar": "Armar mi Myper",
       "comercial": "Hablar con comercial"
@@ -34,9 +34,17 @@
       "1": "¿Qué quieres resolver hoy? Elige un producto.",
       "2": "Marca los módulos que te interesan. ¡Luego los vemos en la demo!",
       "3": "Cuéntame de tu empresa: así la demo se parece a tu operación.",
+      "4": "Solo tu nombre y tu correo. Nada de spam, prometido 🤞",
       "revisa": "Revisa que todo esté bien y envíalo."
     },
-    "otraVia": "¿Prefieres hablar con una persona?"
+    "otraVia": "¿Prefieres hablar con una persona?",
+    "elegirComercial": "¿Con quién de nuestro equipo quieres hablar?",
+    "pideNombre": "¡Genial! ¿Cómo te llamas? ✍️",
+    "pideCorreo": "Gracias, *{nombre}*. ¿A qué correo te enviamos la información? 📧",
+    "correoMal": "Ese correo no parece válido 🤔. Escríbelo así: nombre@empresa.com",
+    "presentaComercial": "¡Hola, *{nombre}*! Soy *{comercial}*, de Myper 😊. Ya vi lo que te interesa; en unos minutos te escribo por aquí.",
+    "presentaComercialFuera": "¡Hola, *{nombre}*! Soy *{comercial}*, de Myper 😊. Te escribo {cuando} a primera hora para coordinar tu demo.",
+    "noEntiendo": "Mmm, eso no lo sé responder todavía 🙈. Puedes armar tu Myper o hablar con una persona del equipo 👇"
   },
   "productos": [
     {
@@ -493,12 +501,18 @@
   ],
   "comerciales": [
     {
+      "id": "kelly",
       "nombre": "Kelly",
-      "correo": "comercial1@myper.com.pe"
+      "correo": "comercial1@myper.com.pe",
+      "foto": "assets/comerciales/kelly.svg",
+      "linea": "Asesora comercial"
     },
     {
+      "id": "nicole",
       "nombre": "Nicole",
-      "correo": "comercial2@myper.com.pe"
+      "correo": "comercial2@myper.com.pe",
+      "foto": "assets/comerciales/nicole.svg",
+      "linea": "Asesora comercial"
     }
   ],
   "derivacion": "turnos",
@@ -517,5 +531,149 @@
   "tryme": {
     "nota": "Las respuestas de «Tu empresa» se guardan con el prospecto. Solo si Myper lo aprueba se le crea su Try Me con ellas; Mypi no ofrece la prueba."
   },
-  "consentimiento": "Acepto que Myper me escriba por este WhatsApp y use mis respuestas para preparar mi demo (Ley 29733)."
+  "consentimiento": "Acepto que Myper me escriba por este WhatsApp y use mis respuestas para preparar mi demo (Ley 29733).",
+  "contacto": {
+    "titulo": "¿A quién le enviamos tu Myper?",
+    "campos": [
+      {
+        "id": "nombre",
+        "etiqueta": "Tu nombre",
+        "tipo": "text",
+        "obligatorio": true,
+        "ejemplo": "Andrés Salazar"
+      },
+      {
+        "id": "correo",
+        "etiqueta": "Tu correo",
+        "tipo": "email",
+        "obligatorio": true,
+        "ejemplo": "andres@tuempresa.com"
+      },
+      {
+        "id": "empresa",
+        "etiqueta": "Tu empresa",
+        "tipo": "text",
+        "obligatorio": false,
+        "ejemplo": "Minera Santa Rosa"
+      }
+    ]
+  },
+  "respuestas": [
+    {
+      "claves": [
+        "precio",
+        "costo",
+        "cuanto cuesta",
+        "cuánto cuesta",
+        "tarifa",
+        "plan",
+        "licencia"
+      ],
+      "texto": "El precio depende de los módulos y de cuántos trabajadores tienen 💰. Arma tu Myper y te enviamos una propuesta a tu medida.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "claves": [
+        "demo",
+        "prueba",
+        "probar",
+        "ver el sistema",
+        "presentacion",
+        "presentación"
+      ],
+      "texto": "¡Claro! Con lo que armes te preparamos una demo con tu rubro y tus módulos 🎯.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "claves": [
+        "modulo",
+        "módulo",
+        "que hacen",
+        "qué hacen",
+        "que ofrecen",
+        "qué ofrecen",
+        "producto",
+        "sistema"
+      ],
+      "texto": "Tenemos *MYPER SSOMA* (Seguridad y Salud), *MYPER GP* (contratistas) y *MYPER GH* (tu gente), y también desarrollamos a medida. En «Armar mi Myper» ves cada módulo con su foto 👇",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "claves": [
+        "iperc",
+        "ats",
+        "petar",
+        "epp",
+        "capacitacion",
+        "capacitación",
+        "inspeccion",
+        "inspección",
+        "accidente",
+        "sst",
+        "seguridad"
+      ],
+      "texto": "Eso lo cubre *MYPER SSOMA* ✅. Márcalo en «Armar mi Myper» y lo vemos en la demo.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "claves": [
+        "contratista",
+        "proveedor",
+        "homolog"
+      ],
+      "texto": "Eso lo cubre *MYPER GP* ✅: homologación, documentos y vencimientos de tus contratistas.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "claves": [
+        "asesor",
+        "persona",
+        "humano",
+        "llamar",
+        "llamada",
+        "comercial",
+        "vendedor",
+        "hablar con"
+      ],
+      "texto": null,
+      "accion": "comercial"
+    },
+    {
+      "claves": [
+        "gracias",
+        "genial",
+        "perfecto",
+        "ok",
+        "listo"
+      ],
+      "texto": "¡A ti! 😊 Aquí estoy si necesitas algo más.",
+      "botones": []
+    },
+    {
+      "claves": [
+        "hola",
+        "buenas",
+        "buenos dias",
+        "buenos días",
+        "buenas tardes"
+      ],
+      "texto": "¡Hola de nuevo! 👋 ¿Armamos tu Myper?",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    }
+  ],
+  "fuente": "Este archivo lo lee la mini web y el bot desde un enlace. Cambiar un texto aquí cambia lo que dice Mypi sin tocar el código."
 }

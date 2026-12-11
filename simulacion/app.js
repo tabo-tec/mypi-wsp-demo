@@ -2,7 +2,10 @@
    SIMULACIÓN · MYPI EN WHATSAPP (opción B: mini web de Myper) · 10/12/2026
    Lee todo de ../mypi.json: productos, módulos, preguntas (las del Try Me), textos de Mypi y comerciales.
    El chat empieza vacío con «Hola, quiero información de Myper» escrito: al tocar enviar, Mypi saluda.
-   Dos capas en el celular: el chat de WhatsApp y la mini web (3 pasos + «Revisa»). La mini web se crea UNA vez al
+   Se puede escribir cualquier texto: Mypi responde con las «respuestas» de mypi.json (palabras clave) y, si pide un dato
+   (nombre, correo), lo toma del chat. «Hablar con comercial» deja elegir a Kelly, a Nicole o a la primera disponible, y
+   quien atiende se presenta con su caricatura. ?config=<enlace a un mypi.json> lee la configuración de otro lugar.
+   Dos capas en el celular: el chat de WhatsApp y la mini web (4 pasos + «Revisa»). La mini web se crea UNA vez al
    abrirla y después solo cambia su contenido: así no vuelve a subir desde abajo con cada clic (pedido de Omar).
    Las respuestas de «Tu empresa» (las del Try Me) se guardan con el prospecto; el Try Me solo se crea si Myper lo
    aprueba, por eso Mypi no lo ofrece.
@@ -11,12 +14,18 @@
 (function () {
   'use strict';
   var J = null, E = null, tel = document.getElementById('tel'), capaChat = null, capaWeb = null;
-  var PERFIL = { nombre: 'Andrés', celular: '+51 987 654 321' };   // lo que WhatsApp le pasa al bot del perfil del prospecto
+  var PERFIL = { celular: '+51 987 654 321' };   // WhatsApp siempre da el celular; el nombre del perfil no es confiable (Bruno), se pregunta
+  var CFG = (function () { var q = /[?&]config=([^&]+)/.exec(location.search); return q ? decodeURIComponent(q[1]) : null; })();
+  var FUENTE = new URL(CFG || '../mypi.json', location.href).href;   // de dónde se lee todo (un enlace)
+  var BASE = new URL('.', FUENTE).href;                              // las imágenes van junto al archivo
   var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PROSPECTOS = [];   // los prospectos enviados (en el bot real van a la base y al aviso de comercial)
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function url(r) { return "url('../" + String(r).replace(/['"()\\]/g, '') + "')"; }
+  function url(r) { return "url('" + BASE + String(r).replace(/['"()\\]/g, '') + "')"; }
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function nombrePropio(t) { return t.trim().replace(/\s+/g, ' ').split(' ').slice(0, 3).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(' '); }
+  var CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   // formato de WhatsApp: *negrita* y saltos de línea
   function wa(t) { return esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
   function hora() { var q = /[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search), d = new Date(); return q ? (+q[1]) * 60 + (+q[2]) : d.getHours() * 60 + d.getMinutes(); }
@@ -40,7 +49,7 @@
     return J.comerciales[n % J.comerciales.length];
   }
   function txt(clave, extra) {
-    var s = J.mensajes[clave] || '', v = Object.assign({ nombre: PERFIL.nombre }, extra || {});
+    var s = J.mensajes[clave] || '', v = Object.assign({ nombre: (E && E.contacto.nombre.split(' ')[0]) || '' }, extra || {});
     return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; });
   }
   function prod(id) { return J.productos.filter(function (p) { return p.id === id; })[0]; }
@@ -49,7 +58,7 @@
     return J.preguntas.filter(function (q) { return vale(q.para); })
       .map(function (q) { return Object.assign({}, q, { ops: q.ops.filter(function (o) { return vale(o.para); }) }); });
   }
-  function nuevo() { return { vista: 'chat', paso: 1, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false, borrador: 'Hola, quiero información de Myper', saludado: false }; }
+  function nuevo() { return { vista: 'chat', paso: 1, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false, borrador: 'Hola, quiero información de Myper', saludado: false, contacto: { nombre: '', correo: '', empresa: '' }, espera: null, cola: 0 }; }
 
   /* ---------- el chat ---------- */
   function agregar(m, demora) {
@@ -58,7 +67,13 @@
     // si se empezó de nuevo mientras Mypi escribía, el mensaje es de la conversación anterior: se descarta
     setTimeout(function () { if (E !== conv) return; E.escribiendo = false; E.msgs.push(m); pintarChat(); }, demora);
   }
+  // varios mensajes seguidos de Mypi, uno tras otro con «escribiendo…»
+  function decir(lista) {
+    var conv = E, i = 0;
+    (function sig() { if (E !== conv || i >= lista.length) return; var m = lista[i++]; agregar(m, reducir ? 0 : (m.demora || 700)); setTimeout(sig, reducir ? 0 : (m.demora || 700) + 250); })();
+  }
   function burbuja(m) {
+    if (m.de === 'com') return '<div class="b-grupo"><div class="b b-com"><div class="b-autor" style="color:' + (m.com.color || '#1d4ed8') + '">' + esc(m.com.nombre) + ' · Myper</div><div class="b-img b-cari" style="background-image:' + url(m.com.foto) + '"></div>' + wa(m.t) + '<span class="h">' + reloj() + '</span></div></div>';
     if (m.de === 'yo') return '<div class="b yo">' + wa(m.t) + '<span class="h">' + reloj() + ' ✓✓</span></div>';
     var img = m.img ? '<div class="b-img" style="background-image:' + url(m.img) + '"></div>' : '';
     var tarjeta = m.tarjeta ? '<div class="tarj"><div class="tarj-h"><b>' + esc(m.tarjeta.titulo) + '</b><small>' + esc(m.tarjeta.sub) + '</small></div><div class="tarj-c">' + m.tarjeta.filas.map(function (f) { return '<div>' + esc(f) + '</div>'; }).join('') + '</div></div>' : '';
@@ -102,13 +117,19 @@
         return '<div class="preg' + (clave ? ' preg-clave' : '') + '" data-preg="' + esc(q.id) + '"><label>' + (clave ? '<span class="clave">Clave</span>' : '') + esc(q.titulo) + (sub ? ' <small>' + sub + '</small>' : '') + '</label><div class="tjs tjs-' + (q.id === 'rubro' ? '4' : '2') + '">' + q.ops.map(function (o) { return opcion(q, o); }).join('') + '</div>' + campoErr(q.id) + '</div>';
       }).join('');
   }
+  function paso4() {
+    var C = J.contacto;
+    return '<h2>' + esc(C.titulo) + '</h2><p class="lead">Es lo único que escribes.</p>' + mypiDice(J.mensajes.pasos['4'])
+      + C.campos.map(function (f) { return '<div class="campo"><label>' + esc(f.etiqueta) + (f.obligatorio ? '' : ' <small>(opcional)</small>') + '</label><input type="' + (f.tipo === 'email' ? 'email' : 'text') + '" data-campo="c-' + esc(f.id) + '" value="' + esc(E.contacto[f.id]) + '" placeholder="' + esc(f.ejemplo || '') + '" autocomplete="' + ({ nombre: 'name', correo: 'email', empresa: 'organization' }[f.id] || 'off') + '">' + campoErr('c-' + f.id) + '</div>'; }).join('');
+  }
   function resumen() {
     var p = prod(E.prod), filas = [];
     var ms = E.mods.map(function (m) { return p.modulos.filter(function (x) { return x.id === m; })[0].nombre; });
     filas.push(['📦', p.nombre + (ms.length ? ': ' + ms.join(', ') : (E.medida ? ': ' + E.medida : ''))]);
     preguntasVisibles().forEach(function (q) { var v = E.resp[q.id]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) return;
       var t = (Array.isArray(v) ? v : [v]).map(function (x) { return (q.ops.filter(function (o) { return o.v === x; })[0] || {}).t; }).filter(Boolean).join(', ');
-      if (t) filas.push([{ rubro: '🏭', tamano: '👷', riesgo: '⚠️', rol: '👤' }[q.id] || '😓', t]); });
+      if (t) filas.push([{ rubro: '🏭', tamano: '👷', riesgo: '⚠️', rol: '🎯' }[q.id] || '😓', t]); });
+    if (E.contacto.nombre) filas.push(['👤', E.contacto.nombre + (E.contacto.empresa ? ' · ' + E.contacto.empresa : '') + ' · ' + E.contacto.correo]);
     return filas;
   }
   function revisa() {
@@ -118,18 +139,18 @@
   }
   function abrirWeb() {
     capaWeb.innerHTML = '<div class="web' + (reducir ? '' : ' abre') + '"><div class="web-url"><button type="button" data-q="cerrar" aria-label="Cerrar">✕</button><span>🔒 ' + esc(J.marca.web) + '</span><span>⋮</span></div>'
-      + '<div class="web-scroll"><div class="web-h"><span class="logo" style="background-image:' + url(J.marca.logo) + '"></span><span class="paso-n"></span></div><div class="prog"><i></i><i></i><i></i></div><div class="aviso-z"></div><div class="web-c"></div></div><div class="web-pie"></div></div>';
+      + '<div class="web-scroll"><div class="web-h"><span class="logo" style="background-image:' + url(J.marca.logo) + '"></span><span class="paso-n"></span></div><div class="prog"><i></i><i></i><i></i><i></i></div><div class="aviso-z"></div><div class="web-c"></div></div><div class="web-pie"></div></div>';
   }
   // Solo cambia el contenido: la mini web no se vuelve a crear (no vuelve a subir) y no pierde el desplazamiento.
   function pintarWeb(cambioDePaso) {
     if (E.vista !== 'web') { capaWeb.innerHTML = ''; return; }
     if (!capaWeb.querySelector('.web')) { abrirWeb(); cambioDePaso = true; }
-    var w = capaWeb.querySelector('.web'), n = E.paso === 'revisa' ? 3 : +E.paso;
-    var pn = w.querySelector('.paso-n'); pn.setAttribute('data-paso', E.paso); pn.textContent = E.paso === 'revisa' ? 'Revisión' : 'Paso ' + E.paso + ' de 3';
+    var w = capaWeb.querySelector('.web'), n = E.paso === 'revisa' ? 4 : +E.paso;
+    var pn = w.querySelector('.paso-n'); pn.setAttribute('data-paso', E.paso); pn.textContent = E.paso === 'revisa' ? 'Revisión' : 'Paso ' + E.paso + ' de 4';
     [].forEach.call(w.querySelectorAll('.prog i'), function (i, k) { i.className = k < n ? 'on' : ''; });
     w.querySelector('.aviso-z').innerHTML = E.aviso ? '<div class="aviso">' + esc(E.aviso) + '</div>' : '';
     var c = w.querySelector('.web-c');
-    c.innerHTML = E.paso === 1 ? paso1() : E.paso === 2 ? paso2() : E.paso === 3 ? paso3() : revisa();
+    c.innerHTML = E.paso === 1 ? paso1() : E.paso === 2 ? paso2() : E.paso === 3 ? paso3() : E.paso === 4 ? paso4() : revisa();
     if (cambioDePaso && !reducir) { c.classList.remove('entra'); void c.offsetWidth; c.classList.add('entra'); w.querySelector('.web-scroll').scrollTop = 0; }
     w.querySelector('.web-pie').innerHTML = E.paso === 'revisa' ? '<button type="button" class="w-atras" data-q="atras">← Atrás</button><button type="button" class="w-sig" data-q="enviar">Enviar ✓</button>'
       : (E.paso > 1 ? '<button type="button" class="w-atras" data-q="atras">← Atrás</button>' : '<span></span>') + '<button type="button" class="w-sig" data-q="sig">Siguiente →</button>';
@@ -141,13 +162,16 @@
     if (E.paso === 1 && !E.prod) E.aviso = 'Elige un producto para seguir.';
     if (E.paso === 2) { if (prod(E.prod).modulos.length) { if (!E.mods.length) E.aviso = 'Marca al menos un módulo.'; } else if (!E.medida.trim()) E.err.medida = 'Cuéntanos en una línea qué necesitas.'; }
     if (E.paso === 3) preguntasVisibles().forEach(function (q) { var v = E.resp[q.id]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) E.err[q.id] = 'Elige una opción.'; });
+    if (E.paso === 4) J.contacto.campos.forEach(function (f) { var v = (E.contacto[f.id] || '').trim();
+      if (f.obligatorio && !v) E.err['c-' + f.id] = 'Escribe ' + f.etiqueta.toLowerCase() + '.';
+      else if (f.tipo === 'email' && v && !CORREO.test(v)) E.err['c-' + f.id] = 'Ese correo no parece válido: nombre@empresa.com'; });
     if (E.paso === 'revisa' && !E.consiento) E.err.consiento = 'Para escribirte necesitamos tu autorización.';
     return !E.aviso && !Object.keys(E.err).length;
   }
   // el prospecto enviado: lo que recibe comercial; las respuestas del Try Me quedan guardadas, sin crear la prueba
   function guardarProspecto() {
     var r = {}; preguntasVisibles().forEach(function (q) { if (E.resp[q.id] != null) r[q.id] = E.resp[q.id]; });
-    var pr = { fecha: new Date().toISOString(), nombre: PERFIL.nombre, celular: PERFIL.celular, producto: E.prod, modulos: E.mods.slice(), medida: E.medida, respuestas: r, comercial: E.comercial.nombre, tryme: 'pendiente' };
+    var pr = { fecha: new Date().toISOString(), nombre: E.contacto.nombre, correo: E.contacto.correo, empresa: E.contacto.empresa, celular: PERFIL.celular, producto: E.prod, modulos: E.mods.slice(), medida: E.medida, respuestas: r, comercial: E.comercial.nombre, tryme: 'pendiente' };
     PROSPECTOS.unshift(pr);
     try { var L = JSON.parse(localStorage.getItem('mypi_prospectos') || '[]'); L.unshift(pr); localStorage.setItem('mypi_prospectos', JSON.stringify(L.slice(0, 50))); } catch (e) { }
   }
@@ -159,7 +183,9 @@
     if (a === 'reiniciar') { iniciar(); return; }
     if (a === 'mandar') { mandar(); return; }
     if (a === 'armar') { if (!E.abrioWeb) { E.msgs.push({ de: 'yo', t: J.mensajes.botones.armar }); pintarChat(); } E.abrioWeb = true; E.vista = 'web'; pintarWeb(true); return; }   // el botón con enlace se puede volver a tocar
-    if (a === 'comercial') { marcarUsado('comercial'); derivar(true); return; }
+    if (a === 'comercial') { marcarUsado('comercial'); E.msgs.push({ de: 'yo', t: J.mensajes.botones.comercial }); pintarChat(); elegirComercial(); return; }
+    if (p[0] === 'com') { marcarUsado('com:'); var c = p[1] === 'turno' ? siguienteComercial() : J.comerciales.filter(function (x) { return x.id === p[1]; })[0];
+      E.comercial = c; E.msgs.push({ de: 'yo', t: p[1] === 'turno' ? 'La primera disponible' : c.nombre }); pintarChat(); pedirDatos(); return; }
     if (a === 'cerrar') { E.vista = 'chat'; pintarWeb(); return; }
     if (p[0] === 'elegir') { if (E.prod !== p[1]) { E.prod = p[1]; E.mods = []; E.medida = ''; E.resp = {}; } E.aviso = ''; pintarWeb(); return; }   // un producto a la vez
     if (p[0] === 'mod') { var j = E.mods.indexOf(p[2]); if (j >= 0) E.mods.splice(j, 1); else E.mods.push(p[2]); E.aviso = ''; pintarWeb(); return; }
@@ -171,23 +197,47 @@
         E.resp[q.id] = R; }
       delete E.err[q.id]; pintarWeb(); return;
     }
-    if (a === 'sig') { var ok = validar(); if (ok) E.paso = E.paso === 3 ? 'revisa' : E.paso + 1; pintarWeb(ok); if (!ok) { var x = capaWeb.querySelector('.err, .aviso'); if (x && x.scrollIntoView) x.scrollIntoView({ block: 'center', behavior: reducir ? 'auto' : 'smooth' }); } return; }
-    if (a === 'atras') { E.err = {}; E.aviso = ''; E.paso = E.paso === 'revisa' ? 3 : Math.max(1, E.paso - 1); pintarWeb(true); return; }
+    if (a === 'sig') { var ok = validar(); if (ok) E.paso = E.paso === 4 ? 'revisa' : E.paso + 1; pintarWeb(ok); if (!ok) { var x = capaWeb.querySelector('.err, .aviso'); if (x && x.scrollIntoView) x.scrollIntoView({ block: 'center', behavior: reducir ? 'auto' : 'smooth' }); } return; }
+    if (a === 'atras') { E.err = {}; E.aviso = ''; E.paso = E.paso === 'revisa' ? 4 : Math.max(1, E.paso - 1); pintarWeb(true); return; }
     if (a === 'enviar') { if (!validar()) { pintarWeb(); return; } marcarUsado('armar'); E.vista = 'chat'; pintarWeb(); pintarChat(); agregar({ de: 'bot', t: J.mensajes.confirmar, botones: [{ q: 'confirmar', t: '✅ ' + J.mensajes.confirmado }] }, 500); return; }
-    if (a === 'confirmar') { marcarUsado('confirmar'); E.msgs.push({ de: 'yo', t: '✅ ' + J.mensajes.confirmado }); derivar(false); return; }
+    if (a === 'confirmar') { marcarUsado('confirmar'); E.msgs.push({ de: 'yo', t: '✅ ' + J.mensajes.confirmado }); derivar(); return; }
   }
-  function marcarUsado(q) { E.msgs.forEach(function (m) { (m.botones || []).forEach(function (b) { if (b.q === q) b.usado = true; }); }); }
-  function derivar(directo) {
+  function marcarUsado(q) { E.msgs.forEach(function (m) { (m.botones || []).forEach(function (b) { if (b.q === q || (q.slice(-1) === ':' && b.q.indexOf(q) === 0)) b.usado = true; }); }); }
+  function elegirComercial() {
+    decir([{ de: 'bot', t: J.mensajes.elegirComercial, botones: J.comerciales.map(function (c) { return { q: 'com:' + c.id, t: '👩 ' + c.nombre }; }).concat([{ q: 'com:turno', t: '⚡ La primera disponible' }]) }]);
+  }
+  // pide en el chat lo que falta (nombre y correo) y luego presenta a la comercial
+  function pedirDatos() {
+    if (!E.contacto.nombre) { E.espera = 'nombre'; decir([{ de: 'bot', t: J.mensajes.pideNombre }]); return; }
+    if (!E.contacto.correo) { E.espera = 'correo'; decir([{ de: 'bot', t: txt('pideCorreo') }]); return; }
+    E.espera = null; guardarProspecto(); presentar();
+  }
+  function presentar() {
+    var cuando = cuandoAtiende();
+    decir([{ de: 'com', com: E.comercial, t: txt(cuando ? 'presentaComercialFuera' : 'presentaComercial', { comercial: E.comercial.nombre, cuando: cuando }), demora: 1100 }]);
+  }
+  // texto libre: primero lo que Mypi está esperando, luego las palabras clave de mypi.json
+  function responder(t) {
+    if (E.espera === 'nombre') { if (t.replace(/[^a-zA-ZÀ-ÿ]/g, '').length < 2) { decir([{ de: 'bot', t: J.mensajes.pideNombre }]); return; } E.contacto.nombre = nombrePropio(t); pedirDatos(); return; }
+    if (E.espera === 'correo') { var c = (t.match(/[^\s@]+@[^\s@]+\.[^\s@]{2,}/) || [])[0]; if (!c) { decir([{ de: 'bot', t: J.mensajes.correoMal }]); return; } E.contacto.correo = c.toLowerCase(); pedirDatos(); return; }
+    var n = norm(t), r = (J.respuestas || []).filter(function (x) { return x.claves.some(function (k) { return n.indexOf(norm(k)) >= 0; }); })[0];
+    if (r && r.accion === 'comercial') { elegirComercial(); return; }
+    var bot = { armar: { q: 'armar', t: '🔗 ' + J.mensajes.botones.armar }, comercial: { q: 'comercial', t: '💬 ' + J.mensajes.botones.comercial } };
+    var lista = r ? r.botones : ['armar', 'comercial'];
+    decir([{ de: 'bot', t: r ? r.texto : J.mensajes.noEntiendo, botones: lista.map(function (k) { return bot[k]; }) }]);
+  }
+  function derivar() {
     if (!E.comercial) E.comercial = siguienteComercial();
     var cuando = cuandoAtiende(), nom = E.comercial.nombre;
-    if (directo) { E.msgs.push({ de: 'yo', t: J.mensajes.botones.comercial }); agregar({ de: 'bot', t: txt(cuando ? 'comercialDirectoFuera' : 'comercialDirecto', { comercial: nom, cuando: cuando }) }, 600); return; }
     guardarProspecto();
     var filas = resumen().map(function (f) { return f[0] + ' ' + f[1]; });
-    agregar({ de: 'bot', tarjeta: { titulo: 'Tu Myper', sub: txt('resumen').replace(/\*/g, ''), filas: filas }, t: txt(cuando ? 'derivacionFuera' : 'derivacion', { comercial: nom, cuando: cuando }) }, 600);
+    decir([{ de: 'bot', tarjeta: { titulo: 'Tu Myper', sub: txt('resumen').replace(/\*/g, ''), filas: filas }, t: txt(cuando ? 'derivacionFuera' : 'derivacion', { comercial: nom, cuando: cuando }), demora: 600 }]);
+    setTimeout(function () { presentar(); }, reducir ? 0 : 900);
   }
 
   document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-q]'); if (!b || b.disabled || !J) return; accion(b.getAttribute('data-q')); });
   document.addEventListener('input', function (ev) { var el = ev.target.closest('[data-campo="medida"]'); if (el && E) { E.medida = el.value; }
+    var ci = ev.target.closest('[data-campo^="c-"]'); if (ci && E) { E.contacto[ci.getAttribute('data-campo').slice(2)] = ci.value; }
     var bo = ev.target.closest('[data-campo="borrador"]'); if (bo && E) { var antes = !!E.borrador.trim(); E.borrador = bo.value; if (antes !== !!E.borrador.trim()) { pintarChat(); var n = capaChat.querySelector('.wa-in'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } } });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target.closest('[data-campo="borrador"]')) { ev.preventDefault(); mandar(); } });
   document.addEventListener('change', function (ev) { var el = ev.target.closest('[data-campo="consiento"]'); if (el && E) { E.consiento = el.checked; if (E.err.consiento) { delete E.err.consiento; pintarWeb(); } } });
@@ -202,7 +252,7 @@
   function mandar() {
     var t = E.borrador.trim(); if (!t) return;
     E.msgs.push({ de: 'yo', t: t }); E.borrador = '';
-    if (E.saludado) { pintarChat(); return; }
+    if (E.saludado) { pintarChat(); responder(t); return; }
     E.saludado = true; var conv = E;
     // la API de WhatsApp lleva UN botón con enlace por mensaje: el saludo trae «Armar mi Myper» y un segundo mensaje, «Hablar con comercial»
     agregar({ de: 'bot', img: J.marca.mypi.ok, t: txt('saludo'), botones: [{ q: 'armar', t: '🔗 ' + J.mensajes.botones.armar }] }, 900);
@@ -210,7 +260,8 @@
   }
   // data-vista del celular sigue a la capa visible (lo usan las pruebas)
   new MutationObserver(function () { if (E) tel.setAttribute('data-vista', E.vista); }).observe(tel, { childList: true, subtree: true });
-  window.MypiSim = { estado: function () { return E; }, reiniciar: function () { if (J) iniciar(); }, prospectos: function () { return PROSPECTOS.slice(); } };
-  fetch('../mypi.json').then(function (r) { return r.json(); }).then(function (j) { J = j; iniciar(); })
+  window.MypiSim = { estado: function () { return E; }, reiniciar: function () { if (J) iniciar(); }, prospectos: function () { return PROSPECTOS.slice(); }, fuente: FUENTE };
+  var f = document.getElementById('fuente'); if (f) { f.textContent = FUENTE; f.href = FUENTE; }
+  fetch(FUENTE, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { J = j; iniciar(); })
     .catch(function () { tel.innerHTML = '<div class="falla">No se pudo leer mypi.json. Abre la simulación desde un servidor (no con doble clic).</div>'; });
 })();
