@@ -55,7 +55,10 @@ html[data-tema="oscuro"] .b-img{ background-color:#1e3a8a }
 .tarj-h b{ font-size:16px } .tarj-h small{ display:block; opacity:.85; font-size:12px; margin-top:2px }
 .tarj-c{ padding:9px 11px; font-size:13px; line-height:1.55 }
 .wa-pie{ display:flex; align-items:center; gap:8px; padding:8px 10px 22px; background:var(--wa-top) }
-.wa-in{ flex:1; background:var(--wa-b); color:var(--wa-tx2); border-radius:20px; padding:9px 14px; font-size:14px }
+.wa-in{ flex:1; min-width:0; background:var(--wa-b); color:var(--wa-tx); border:0; outline:0; border-radius:20px; padding:10px 14px; font:inherit; font-size:16px }
+.wa-in::placeholder{ color:var(--wa-tx2) }
+.wa-env{ border:0; color:#fff; font-size:17px; padding-left:3px; animation:late 1.6s ease-in-out infinite }
+@keyframes late{ 0%,100%{ box-shadow:0 0 0 0 rgba(0,168,132,.5) } 50%{ box-shadow:0 0 0 8px rgba(0,168,132,0) } }
 .wa-mic{ width:40px; height:40px; border-radius:50%; background:#00a884; display:grid; place-items:center }
 /* ---------- mini web ---------- */
 .web{ position:absolute; inset:0; top:40px; background:linear-gradient(170deg,var(--noche) 0%,var(--intenso) 60%,#2b6ff0 100%); color:#fff; display:flex; flex-direction:column; border-radius:18px 18px 0 0; z-index:3; overflow:hidden }

@@ -1,6 +1,7 @@
 /* =====================================================================
    SIMULACIÓN · MYPI EN WHATSAPP (opción B: mini web de Myper) · 10/12/2026
    Lee todo de ../mypi.json: productos, módulos, preguntas (las del Try Me), textos de Mypi y comerciales.
+   El chat empieza vacío con «Hola, quiero información de Myper» escrito: al tocar enviar, Mypi saluda.
    Dos capas en el celular: el chat de WhatsApp y la mini web (3 pasos + «Revisa»). La mini web se crea UNA vez al
    abrirla y después solo cambia su contenido: así no vuelve a subir desde abajo con cada clic (pedido de Omar).
    Las respuestas de «Tu empresa» (las del Try Me) se guardan con el prospecto; el Try Me solo se crea si Myper lo
@@ -48,7 +49,7 @@
     return J.preguntas.filter(function (q) { return vale(q.para); })
       .map(function (q) { return Object.assign({}, q, { ops: q.ops.filter(function (o) { return vale(o.para); }) }); });
   }
-  function nuevo() { return { vista: 'chat', paso: 1, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false }; }
+  function nuevo() { return { vista: 'chat', paso: 1, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false, borrador: 'Hola, quiero información de Myper', saludado: false }; }
 
   /* ---------- el chat ---------- */
   function agregar(m, demora) {
@@ -68,7 +69,8 @@
     capaChat.innerHTML = '<div class="wa-top"><span class="wa-atras">‹</span><span class="av" style="background-image:' + url(J.marca.avatar) + '"></span><div class="wa-n"><b>' + esc(J.marca.cuenta) + '</b><small>' + (E.escribiendo ? 'escribiendo…' : 'cuenta de empresa') + '</small></div><span class="wa-ics">📹 📞</span></div>'
       + '<div class="chat"><div class="dia">Hoy</div><div class="cifrado">🔒 Los mensajes están cifrados de extremo a extremo.</div>' + E.msgs.map(burbuja).join('')
       + (E.escribiendo ? '<div class="b escribiendo"><i></i><i></i><i></i></div>' : '') + '</div>'
-      + '<div class="wa-pie"><span>😊</span><div class="wa-in">Mensaje</div><span class="wa-mic">🎤</span></div>';
+      + '<div class="wa-pie"><span>😊</span><input class="wa-in" data-campo="borrador" placeholder="Mensaje" value="' + esc(E.borrador) + '" aria-label="Mensaje">'
+      + (E.borrador.trim() ? '<button type="button" class="wa-mic wa-env" data-q="mandar" aria-label="Enviar">➤</button>' : '<span class="wa-mic">🎤</span>') + '</div>';
     var ch = capaChat.querySelector('.chat'); ch.scrollTop = ch.scrollHeight;
   }
 
@@ -155,6 +157,7 @@
     var p = a.split(':');
     if (a === 'tema') { var t = document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro'; document.documentElement.setAttribute('data-tema', t); try { localStorage.setItem('mypi_tema', t); } catch (e) { } return; }
     if (a === 'reiniciar') { iniciar(); return; }
+    if (a === 'mandar') { mandar(); return; }
     if (a === 'armar') { if (!E.abrioWeb) { E.msgs.push({ de: 'yo', t: J.mensajes.botones.armar }); pintarChat(); } E.abrioWeb = true; E.vista = 'web'; pintarWeb(true); return; }   // el botón con enlace se puede volver a tocar
     if (a === 'comercial') { marcarUsado('comercial'); derivar(true); return; }
     if (a === 'cerrar') { E.vista = 'chat'; pintarWeb(); return; }
@@ -184,18 +187,26 @@
   }
 
   document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-q]'); if (!b || b.disabled || !J) return; accion(b.getAttribute('data-q')); });
-  document.addEventListener('input', function (ev) { var el = ev.target.closest('[data-campo="medida"]'); if (el && E) { E.medida = el.value; } });
+  document.addEventListener('input', function (ev) { var el = ev.target.closest('[data-campo="medida"]'); if (el && E) { E.medida = el.value; }
+    var bo = ev.target.closest('[data-campo="borrador"]'); if (bo && E) { var antes = !!E.borrador.trim(); E.borrador = bo.value; if (antes !== !!E.borrador.trim()) { pintarChat(); var n = capaChat.querySelector('.wa-in'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } } });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target.closest('[data-campo="borrador"]')) { ev.preventDefault(); mandar(); } });
   document.addEventListener('change', function (ev) { var el = ev.target.closest('[data-campo="consiento"]'); if (el && E) { E.consiento = el.checked; if (E.err.consiento) { delete E.err.consiento; pintarWeb(); } } });
 
   function iniciar() {
     E = nuevo();
     tel.innerHTML = '<div class="capa-chat"></div><div class="capa-web"></div>';
     capaChat = tel.querySelector('.capa-chat'); capaWeb = tel.querySelector('.capa-web');
-    E.msgs.push({ de: 'yo', t: 'Hola, quiero información de Myper' });
+    pintarChat(); pintarWeb();   // el chat empieza vacío: el prospecto escribe y toca enviar
+  }
+  // el prospecto envía su mensaje; la primera vez Mypi responde con el saludo
+  function mandar() {
+    var t = E.borrador.trim(); if (!t) return;
+    E.msgs.push({ de: 'yo', t: t }); E.borrador = '';
+    if (E.saludado) { pintarChat(); return; }
+    E.saludado = true; var conv = E;
     // la API de WhatsApp lleva UN botón con enlace por mensaje: el saludo trae «Armar mi Myper» y un segundo mensaje, «Hablar con comercial»
-    E.msgs.push({ de: 'bot', img: J.marca.mypi.ok, t: txt('saludo'), botones: [{ q: 'armar', t: '🔗 ' + J.mensajes.botones.armar }] });
-    E.msgs.push({ de: 'bot', t: J.mensajes.otraVia, botones: [{ q: 'comercial', t: '💬 ' + J.mensajes.botones.comercial }] });
-    pintarChat(); pintarWeb();
+    agregar({ de: 'bot', img: J.marca.mypi.ok, t: txt('saludo'), botones: [{ q: 'armar', t: '🔗 ' + J.mensajes.botones.armar }] }, 900);
+    setTimeout(function () { if (E === conv) agregar({ de: 'bot', t: J.mensajes.otraVia, botones: [{ q: 'comercial', t: '💬 ' + J.mensajes.botones.comercial }] }, 600); }, reducir ? 0 : 1000);
   }
   // data-vista del celular sigue a la capa visible (lo usan las pruebas)
   new MutationObserver(function () { if (E) tel.setAttribute('data-vista', E.vista); }).observe(tel, { childList: true, subtree: true });
