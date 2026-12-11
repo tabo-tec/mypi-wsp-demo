@@ -1,20 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
-<rect width="400" height="400" rx="0" fill="url(#f)"/>
-<circle cx="330" cy="70" r="60" fill="#fff" opacity=".12"/><circle cx="60" cy="340" r="80" fill="#fff" opacity=".08"/>
-<path d="M110 190 Q105 330 150 360 L250 360 Q295 330 290 190 Z" fill="#3b2314"/>
-<path d="M95 400 Q100 300 200 292 Q300 300 305 400 Z" fill="#1d4ed8"/>
-<path d="M170 300 L200 330 L230 300" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-<rect x="180" y="250" width="40" height="50" rx="14" fill="#f1c7a3"/>
-<ellipse cx="200" cy="205" rx="78" ry="88" fill="#f1c7a3"/>
-<path d="M118 200 Q115 110 200 105 Q290 110 284 205 Q270 150 230 140 Q200 170 140 160 Q125 175 118 200 Z" fill="#3b2314"/>
-<ellipse cx="170" cy="210" rx="9" ry="12" fill="#1e293b"/><ellipse cx="232" cy="210" rx="9" ry="12" fill="#1e293b"/>
-<circle cx="173" cy="206" r="3" fill="#fff"/><circle cx="235" cy="206" r="3" fill="#fff"/>
-<path d="M156 188 Q170 180 184 188" stroke="#3b2314" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M218 188 Q232 180 246 188" stroke="#3b2314" stroke-width="5" fill="none" stroke-linecap="round"/>
-<ellipse cx="150" cy="238" rx="14" ry="8" fill="#fb7185" opacity=".35"/><ellipse cx="252" cy="238" rx="14" ry="8" fill="#fb7185" opacity=".35"/>
-<path d="M175 245 Q200 270 226 245" stroke="#9f1239" stroke-width="6" fill="#fff" stroke-linecap="round"/>
-<path d="M112 205 Q112 120 200 118 Q288 120 288 205" fill="none" stroke="#0f172a" stroke-width="9"/>
-<rect x="98" y="196" width="26" height="42" rx="10" fill="#0f172a"/><rect x="276" y="196" width="26" height="42" rx="10" fill="#0f172a"/>
-<path d="M290 236 Q290 270 245 272" fill="none" stroke="#0f172a" stroke-width="6"/><circle cx="240" cy="272" r="8" fill="#0f172a"/>
-<rect x="135" y="342" width="130" height="40" rx="20" fill="#fff"/><text x="200" y="370" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="24" fill="#1d4ed8">Kelly</text>
+<!-- Kelly · caricatura (feliz) -->
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+<linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c120c"/><stop offset=".55" stop-color="#2a1a10"/><stop offset="1" stop-color="#5a3a22"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#f)"/>
+<circle cx="335" cy="65" r="58" fill="#fff" opacity=".12"/><circle cx="55" cy="345" r="80" fill="#fff" opacity=".08"/>
+<!-- pelo de atrás, largo y lacio -->
+<path d="M112 175 Q100 300 120 395 L285 395 Q302 300 290 175 Q280 95 200 92 Q122 95 112 175 Z" fill="url(#pelo)"/>
+<!-- mechas claras -->
+<path d="M126 230 Q120 310 138 390" stroke="#a87a4f" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M278 225 Q286 300 270 388" stroke="#b98a5b" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
+<path d="M266 240 Q272 310 258 385" stroke="#c99a68" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+<!-- cuerpo: saco negro y blusa marrón claro -->
+<path d="M88 400 Q92 312 200 300 Q308 312 312 400 Z" fill="#141414"/>
+<path d="M160 304 Q200 345 240 304 L232 400 L168 400 Z" fill="#b08463"/>
+<path d="M160 304 L150 400 M240 304 L250 400" stroke="#2b2b2b" stroke-width="4"/>
+<!-- mechones por delante de los hombros -->
+<path d="M128 200 Q118 290 140 380 L162 382 Q150 300 150 205 Z" fill="#1f140d"/>
+<path d="M272 200 Q284 290 262 380 L240 382 Q252 300 250 205 Z" fill="#2a1a10"/>
+<path d="M262 260 Q270 320 252 378" stroke="#c99a68" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>
+<!-- cuello -->
+<path d="M176 262 L176 306 Q200 322 224 306 L224 262 Z" fill="#c98f66"/>
+<!-- cara -->
+<ellipse cx="200" cy="200" rx="74" ry="86" fill="#d9a07a"/>
+<!-- flequillo con raya al medio -->
+<path d="M124 190 Q122 118 196 108 Q170 140 150 200 Q138 170 124 190 Z" fill="#1c120c"/>
+<path d="M276 190 Q280 118 204 108 Q232 140 252 200 Q262 170 276 190 Z" fill="#1c120c"/>
+<path d="M196 108 Q200 104 204 108" stroke="#1c120c" stroke-width="6"/>
+<!-- cejas -->
+<path d="M158 182 Q173 174 188 181" stroke="#2a1a10" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M212 181 Q227 174 242 182" stroke="#2a1a10" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- ojos -->
+<g>
+<path d="M158 204 Q172 192 187 203 Q172 212 158 204 Z" fill="#fff"/>
+<circle cx="173" cy="203" r="7.5" fill="#3b2416"/><circle cx="173" cy="203" r="4" fill="#120b07"/><circle cx="175.5" cy="200.5" r="2.2" fill="#fff"/>
+<path d="M156 204 Q172 189 189 203" stroke="#1e1410" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M213 203 Q228 192 242 204 Q228 212 213 203 Z" fill="#fff"/>
+<circle cx="227" cy="203" r="7.5" fill="#3b2416"/><circle cx="227" cy="203" r="4" fill="#120b07"/><circle cx="229.5" cy="200.5" r="2.2" fill="#fff"/>
+<path d="M211 203 Q228 189 244 204" stroke="#1e1410" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M160 211 Q172 215 185 210 M215 210 Q228 215 240 211" stroke="#c9906a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<!-- nariz -->
+<path d="M200 212 Q195 232 199 238 Q204 240 208 236" stroke="#b07a56" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<!-- mejillas -->
+<ellipse cx="158" cy="234" rx="15" ry="9" fill="#f472b6" opacity=".28"/><ellipse cx="242" cy="234" rx="15" ry="9" fill="#f472b6" opacity=".28"/>
+<!-- sonrisa grande -->
+<path d="M168 248 Q200 284 232 248 Q200 258 168 248 Z" fill="#8c2f39"/>
+<path d="M172 250 Q200 258 228 250 L226 256 Q200 263 174 256 Z" fill="#fff"/>
+<path d="M168 248 Q200 284 232 248" stroke="#9f4a3f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 </svg>
