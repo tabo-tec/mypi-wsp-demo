@@ -14,18 +14,18 @@
       "ok": "assets/mypi_ok.webp",
       "duda": "assets/mypi_duda.webp"
     },
-    "web": "myper.com.pe/arma",
+    "web": "myper.com.pe/soluciones",
     "avatar": "assets/avatar_myper.png"
   },
   "mensajes": {
-    "saludo": "¡Hola! 👋 Soy *Mypi*, de Myper.\nAyudamos a las empresas con su Seguridad y Salud, sus contratistas y su gente.\n\nArma tu Myper en 1 minuto, sin compromiso 👇",
+    "saludo": "¡Hola! 👋 Soy *Mypi*, de Myper.\nAyudamos a las empresas con su Seguridad y Salud, sus contratistas y su gente.\n\nMira nuestras soluciones en 1 minuto, sin compromiso 👇",
     "botones": {
-      "armar": "Armar mi Myper",
+      "armar": "Ver soluciones",
       "comercial": "Hablar con comercial"
     },
     "confirmar": "¿Confirmas tus datos? Toca el botón 👇",
     "confirmado": "Confirmado",
-    "resumen": "¡Listo, *{nombre}*! 🙌 Esto es lo que armaste:",
+    "resumen": "¡Listo, *{nombre}*! 🙌 Esto es lo que elegiste:",
     "derivacion": "*{comercial}*, de nuestro equipo comercial, te escribe en unos minutos con una demo a tu medida.",
     "derivacionFuera": "*{comercial}*, de nuestro equipo comercial, te escribe {cuando} a primera hora con una demo a tu medida.",
     "comercialDirecto": "¡Claro! 🙌 Le aviso a *{comercial}* y te escribe en unos minutos.",
@@ -44,7 +44,7 @@
     "correoMal": "Ese correo no parece válido 🤔. Escríbelo así: nombre@empresa.com",
     "presentaComercial": "¡Hola, *{nombre}*! Soy *{comercial}*, de Myper 😊. Ya vi lo que te interesa; en unos minutos te escribo por aquí.",
     "presentaComercialFuera": "¡Hola, *{nombre}*! Soy *{comercial}*, de Myper 😊. Te escribo {cuando} a primera hora para coordinar tu demo.",
-    "noEntiendo": "Mmm, eso no lo sé responder todavía 🙈. Puedes armar tu Myper o hablar con una persona del equipo 👇"
+    "noEntiendo": "Mmm, eso no lo sé responder todavía 🙈. Puedes ver nuestras soluciones o hablar con una persona del equipo 👇"
   },
   "productos": [
     {
@@ -533,7 +533,7 @@
   },
   "consentimiento": "Acepto que Myper me escriba por este WhatsApp y use mis respuestas para preparar mi demo (Ley 29733).",
   "contacto": {
-    "titulo": "¿A quién le enviamos tu Myper?",
+    "titulo": "¿A quién le enviamos la información?",
     "campos": [
       {
         "id": "nombre",
@@ -569,7 +569,7 @@
         "plan",
         "licencia"
       ],
-      "texto": "El precio depende de los módulos y de cuántos trabajadores tienen 💰. Arma tu Myper y te enviamos una propuesta a tu medida.",
+      "texto": "El precio depende de los módulos y de cuántos trabajadores tienen 💰. Elige tus módulos en «Ver soluciones» y te enviamos una propuesta a tu medida.",
       "botones": [
         "armar",
         "comercial"
@@ -600,7 +600,7 @@
         "producto",
         "sistema"
       ],
-      "texto": "Tenemos *MYPER SSOMA* (Seguridad y Salud), *MYPER GP* (contratistas) y *MYPER GH* (tu gente), y también desarrollamos a medida. En «Armar mi Myper» ves cada módulo con su foto 👇",
+      "texto": "Tenemos *MYPER SSOMA* (Seguridad y Salud), *MYPER GP* (contratistas) y *MYPER GH* (tu gente), y también desarrollamos a medida. En «Ver soluciones» ves cada módulo con su foto 👇",
       "botones": [
         "armar"
       ]
@@ -619,7 +619,7 @@
         "sst",
         "seguridad"
       ],
-      "texto": "Eso lo cubre *MYPER SSOMA* ✅. Márcalo en «Armar mi Myper» y lo vemos en la demo.",
+      "texto": "Eso lo cubre *MYPER SSOMA* ✅. Márcalo en «Ver soluciones» y lo vemos en la demo.",
       "botones": [
         "armar"
       ]
@@ -668,7 +668,7 @@
         "buenos días",
         "buenas tardes"
       ],
-      "texto": "¡Hola de nuevo! 👋 ¿Armamos tu Myper?",
+      "texto": "¡Hola de nuevo! 👋 ¿Vemos nuestras soluciones?",
       "botones": [
         "armar",
         "comercial"

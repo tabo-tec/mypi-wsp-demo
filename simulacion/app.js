@@ -133,7 +133,7 @@
     return filas;
   }
   function revisa() {
-    return '<h2>Revisa tu Myper</h2><p class="lead">Si todo está bien, envíalo.</p>' + mypiDice(J.mensajes.pasos.revisa)
+    return '<h2>Revisa tu solicitud</h2><p class="lead">Si todo está bien, envíalo.</p>' + mypiDice(J.mensajes.pasos.revisa)
       + '<div class="rev">' + resumen().map(function (f) { return '<div><span>' + f[0] + '</span>' + esc(f[1]) + '</div>'; }).join('') + '</div>'
       + '<div class="campo campo-ley"><label class="ley"><input type="checkbox" data-campo="consiento"' + (E.consiento ? ' checked' : '') + '><span>' + esc(J.consentimiento) + '</span></label>' + campoErr('consiento') + '</div>';
   }
@@ -231,7 +231,7 @@
     var cuando = cuandoAtiende(), nom = E.comercial.nombre;
     guardarProspecto();
     var filas = resumen().map(function (f) { return f[0] + ' ' + f[1]; });
-    decir([{ de: 'bot', tarjeta: { titulo: 'Tu Myper', sub: txt('resumen').replace(/\*/g, ''), filas: filas }, t: txt(cuando ? 'derivacionFuera' : 'derivacion', { comercial: nom, cuando: cuando }), demora: 600 }]);
+    decir([{ de: 'bot', tarjeta: { titulo: 'Tu solicitud', sub: txt('resumen').replace(/\*/g, ''), filas: filas }, t: txt(cuando ? 'derivacionFuera' : 'derivacion', { comercial: nom, cuando: cuando }), demora: 600 }]);
     setTimeout(function () { presentar(); }, reducir ? 0 : 900);
   }
 
@@ -254,7 +254,7 @@
     E.msgs.push({ de: 'yo', t: t }); E.borrador = '';
     if (E.saludado) { pintarChat(); responder(t); return; }
     E.saludado = true; var conv = E;
-    // la API de WhatsApp lleva UN botón con enlace por mensaje: el saludo trae «Armar mi Myper» y un segundo mensaje, «Hablar con comercial»
+    // la API de WhatsApp lleva UN botón con enlace por mensaje: el saludo trae «Ver soluciones» y un segundo mensaje, «Hablar con comercial»
     agregar({ de: 'bot', img: J.marca.mypi.ok, t: txt('saludo'), botones: [{ q: 'armar', t: '🔗 ' + J.mensajes.botones.armar }] }, 900);
     setTimeout(function () { if (E === conv) agregar({ de: 'bot', t: J.mensajes.otraVia, botones: [{ q: 'comercial', t: '💬 ' + J.mensajes.botones.comercial }] }, 600); }, reducir ? 0 : 1000);
   }
