@@ -60,7 +60,7 @@
     return J.preguntas.filter(function (q) { return vale(q.para); })
       .map(function (q) { return Object.assign({}, q, { ops: q.ops.filter(function (o) { return vale(o.para); }) }); });
   }
-  function nuevo() { return { vista: 'chat', paso: 1, pq: 0, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false, borrador: 'Hola, quiero información de Myper', saludado: false, contacto: { nombre: '', correo: '', empresa: '' }, espera: null, cola: 0 }; }
+  function nuevo() { return { vista: 'chat', paso: 1, prod: null, mods: [], medida: '', resp: {}, consiento: false, err: {}, aviso: '', msgs: [], escribiendo: false, comercial: null, abrioWeb: false, borrador: 'Hola, quiero información de Myper', saludado: false, contacto: { nombre: '', correo: '', empresa: '' }, espera: null, cola: 0 }; }
 
   /* ---------- el chat ---------- */
   function agregar(m, demora) {
@@ -111,35 +111,33 @@
     var p = prod(E.prod);
     if (!p.modulos.length) return '<h2>Cuéntanos qué necesitas</h2><p class="lead">' + esc(p.nombre) + '</p>' + mypiDice(llenar(J.mensajes.pasos['3']))
       + '<div class="campo"><textarea data-campo="medida" rows="4" placeholder="Ej.: una app para registrar las inspecciones de nuestras unidades">' + esc(E.medida) + '</textarea>' + campoErr('medida') + '</div>';
-    return '<h2>Elige tus módulos</h2><p class="lead">' + esc(p.nombre) + ' · <span class="cuenta">' + E.mods.length + ' de ' + p.modulos.length + '</span></p>' + mypiDice(llenar(J.mensajes.pasos['3']))
+    var listos = p.modulos.filter(function (m) { return !m.proximamente; });
+    // los módulos que aún no están en la versión actual van en gris con «Próximamente» (no se pueden marcar)
+    return '<h2>Elige tus módulos</h2><p class="lead">' + esc(p.nombre) + ' · <span class="cuenta">' + E.mods.length + ' de ' + listos.length + '</span></p>' + mypiDice(llenar(J.mensajes.pasos['3']))
       + '<div class="mods">' + p.modulos.map(function (m) { var on = E.mods.indexOf(m.id) >= 0;
+        if (m.proximamente) return '<div class="md md-prox" title="' + esc(m.linea) + '"><span class="md-f" style="background-image:' + url(m.foto) + '"></span><span class="md-t">' + esc(m.nombre) + '</span><span class="md-pr">Próximamente</span></div>';
         return '<button type="button" class="md' + (on ? ' on' : '') + '" data-q="mod:' + esc(p.id) + ':' + esc(m.id) + '" title="' + esc(m.linea) + '"><span class="md-f" style="background-image:' + url(m.foto) + '"></span><span class="md-t">' + esc(m.nombre) + '</span><span class="md-ck">' + (on ? '✓' : '') + '</span></button>'; }).join('') + '</div>';
   }
   function respondida(q) { var v = E.resp[q.id]; return !(v == null || v === '' || (Array.isArray(v) && !v.length)); }
-  function textoResp(q) { var v = E.resp[q.id]; return (Array.isArray(v) ? v : [v]).map(function (x) { var o = q.ops.filter(function (o) { return o.v === x; })[0] || {}; return (o.ic ? o.ic + ' ' : '') + (o.t || ''); }).join(' · '); }
-  // Paso 4: «Tu empresa», una pregunta a la vez como una conversación (pedido de Omar: menos tarjetas, más dinámico).
-  // Lo ya respondido queda como una línea con «Cambiar»; la pregunta abierta muestra sus opciones en píldoras.
+  // Paso 4: «Tu empresa». Todas las preguntas a la vista (sin ir abriendo una por una) y las opciones en una rejilla
+  // pareja, todas del mismo ancho y alto (pedido de Omar: las píldoras se veían desordenadas).
+  var COLS = { rubro: 4, tamano: 4 };
   function paso4() {
-    var Q = preguntasVisibles(); if (E.pq > Q.length) E.pq = Q.length;
-    var hechas = Q.filter(respondida).length;
-    var h = '<h2>' + esc(llenar('Cuéntanos de {empresa}')) + '</h2><p class="lead">' + hechas + ' de ' + Q.length + ' respondidas · solo toca tu respuesta</p>' + mypiDice(llenar(J.mensajes.pasos['4']));
-    h += '<div class="pqs">';
-    Q.forEach(function (q, i) {
-      var clave = q.id === 'riesgo';   // lo que más pesa para preparar la demo
-      if (i < E.pq && respondida(q)) { h += '<button type="button" class="pq-ok" data-q="pq:' + i + '"><span class="pq-n">✓</span><span class="pq-tx"><small>' + esc(q.titulo) + '</small><b>' + esc(textoResp(q)) + '</b></span><span class="pq-cam">Cambiar</span></button>'; return; }
-      if (i !== E.pq) return;
-      var sub = q.tipo === 'varias' ? (q.max ? 'Elige hasta ' + q.max : 'Puedes marcar varios') : '';
-      h += '<div class="pq-act' + (clave ? ' preg-clave' : '') + '" data-preg="' + esc(q.id) + '"><div class="pq-q"><span class="pq-num">' + (i + 1) + '</span><span>' + (clave ? '<span class="clave">Clave</span>' : '') + esc(q.titulo) + (sub ? ' <small>' + sub + '</small>' : '') + '</span></div>'
-        + '<div class="chips">' + q.ops.map(function (o) { return opcion(q, o); }).join('') + '</div>'
-        + (q.tipo === 'varias' && respondida(q) ? '<button type="button" class="pq-sig" data-q="pqsig">Continuar →</button>' : '') + campoErr(q.id) + '</div>';
-    });
-    if (E.pq >= Q.length) h += '<div class="pq-fin">🎉 ¡Listo! Ya tenemos todo para tu demo.</div>';
-    return h + '</div>';
+    var Q = preguntasVisibles(), hechas = Q.filter(respondida).length;
+    var h = '<h2>' + esc(llenar('Cuéntanos de {empresa}')) + '</h2><p class="lead"><span class="cuenta">' + hechas + ' de ' + Q.length + '</span> respondidas · solo toca tus respuestas</p>' + mypiDice(llenar(J.mensajes.pasos['4']));
+    return h + Q.map(function (q, i) {
+      var clave = q.id === 'riesgo', ok = respondida(q);   // alto riesgo es lo que más pesa para preparar la demo
+      var sub = q.tipo === 'varias' ? (q.max ? 'Elige hasta ' + q.max : 'Puedes marcar varios') : 'Elige una';
+      var col = COLS[q.id] || 2;
+      return '<div class="pg' + (clave ? ' pg-clave' : '') + (E.err[q.id] ? ' pg-err' : '') + '" data-preg="' + esc(q.id) + '"><div class="pg-h"><span class="pg-n' + (ok ? ' ok' : '') + '">' + (ok ? '✓' : (i + 1)) + '</span><span class="pg-t">' + (clave ? '<span class="clave">Clave</span>' : '') + esc(q.titulo) + '<small>' + sub + '</small></span></div>'
+        + '<div class="og og-' + col + '">' + q.ops.map(function (o) { return opcion(q, o, col === 4); }).join('') + '</div>' + campoErr(q.id) + '</div>';
+    }).join('');
   }
-  function opcion(q, o) {
+  function opcion(q, o, vertical) {
     var v = E.resp[q.id], on = q.tipo === 'una' ? v === o.v : (v || []).indexOf(o.v) >= 0;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-q="op:' + esc(q.id) + ':' + esc(o.v) + '">' + (o.ic ? '<span class="chip-i">' + esc(o.ic) + '</span>' : '') + esc(o.t) + '</button>';
+    return '<button type="button" class="ob' + (vertical ? ' ob-v' : '') + (on ? ' on' : '') + '" data-q="op:' + esc(q.id) + ':' + esc(o.v) + '">' + (o.ic ? '<span class="ob-i">' + esc(o.ic) + '</span>' : '') + '<span class="ob-t">' + esc(o.t) + '</span>' + (vertical ? '' : '<span class="ob-ck">' + (on ? '✓' : '') + '</span>') + '</button>';
   }
+
   function resumen() {
     var p = prod(E.prod), filas = [];
     var ms = E.mods.map(function (m) { return p.modulos.filter(function (x) { return x.id === m; })[0].nombre; });
@@ -182,8 +180,7 @@
       else if (f.tipo === 'email' && v && !CORREO.test(v)) E.err['c-' + f.id] = 'Ese correo no parece válido: nombre@empresa.com'; });
     if (E.paso === 2 && !E.prod) E.aviso = 'Elige un producto para seguir.';
     if (E.paso === 3) { if (prod(E.prod).modulos.length) { if (!E.mods.length) E.aviso = 'Marca al menos un módulo.'; } else if (!E.medida.trim()) E.err.medida = 'Cuéntanos en una línea qué necesitas.'; }
-    if (E.paso === 4) { var Q = preguntasVisibles(), f = Q.filter(function (q) { return !respondida(q); })[0];
-      if (f) { E.pq = Q.indexOf(f); E.err[f.id] = 'Elige una opción para seguir.'; } }
+    if (E.paso === 4) preguntasVisibles().forEach(function (q) { if (!respondida(q)) E.err[q.id] = 'Elige una opción.'; });
     if (E.paso === 'revisa' && !E.consiento) E.err.consiento = 'Para escribirte necesitamos tu autorización.';
     return !E.aviso && !Object.keys(E.err).length;
   }
@@ -207,9 +204,8 @@
     if (p[0] === 'com') { marcarUsado('com:'); var c = p[1] === 'turno' ? siguienteComercial() : J.comerciales.filter(function (x) { return x.id === p[1]; })[0];
       E.comercial = c; E.msgs.push({ de: 'yo', t: p[1] === 'turno' ? 'La primera disponible' : c.nombre }); pintarChat(); pedirDatos(); return; }
     if (a === 'cerrar') { E.vista = 'chat'; pintarWeb(); return; }
-    if (p[0] === 'elegir') { if (E.prod !== p[1]) { E.prod = p[1]; E.mods = []; E.medida = ''; E.resp = {}; E.pq = 0; } E.aviso = ''; pintarWeb(); return; }
-    if (p[0] === 'pq') { E.pq = +p[1]; E.err = {}; pintarWeb(); return; }   // «Cambiar» una respuesta
-    if (a === 'pqsig') { siguientePregunta(); pintarWeb(); return; }   // un producto a la vez
+    if (p[0] === 'elegir') { if (E.prod !== p[1]) { E.prod = p[1]; E.mods = []; E.medida = ''; E.resp = {}; } E.aviso = ''; pintarWeb(); return; }
+   // un producto a la vez
     if (p[0] === 'mod') { var j = E.mods.indexOf(p[2]); if (j >= 0) E.mods.splice(j, 1); else E.mods.push(p[2]); E.aviso = ''; pintarWeb(); return; }
     if (p[0] === 'op') {
       var q = J.preguntas.filter(function (x) { return x.id === p[1]; })[0], v = p[2];
@@ -217,15 +213,13 @@
       else { var R = (E.resp[q.id] || []).slice(), k = R.indexOf(v);
         if (k >= 0) R.splice(k, 1); else if (q.exclusiva === v) R = [v]; else { R = R.filter(function (x) { return x !== q.exclusiva; }); if (!q.max || R.length < q.max) R.push(v); }
         E.resp[q.id] = R; }
-      delete E.err[q.id]; if (q.tipo === 'una') siguientePregunta(); pintarWeb(); return;
+      delete E.err[q.id]; pintarWeb(); return;
     }
-    if (a === 'sig') { var ok = validar(); if (ok) { E.paso = E.paso === 4 ? 'revisa' : E.paso + 1; if (E.paso === 4) { E.pq = -1; siguientePregunta(); } } pintarWeb(ok); if (!ok) { var x = capaWeb.querySelector('.err, .aviso'); if (x && x.scrollIntoView) x.scrollIntoView({ block: 'center', behavior: reducir ? 'auto' : 'smooth' }); } return; }
+    if (a === 'sig') { var ok = validar(); if (ok) { E.paso = E.paso === 4 ? 'revisa' : E.paso + 1;} pintarWeb(ok); if (!ok) { var x = capaWeb.querySelector('.err, .aviso'); if (x && x.scrollIntoView) x.scrollIntoView({ block: 'center', behavior: reducir ? 'auto' : 'smooth' }); } return; }
     if (a === 'atras') { E.err = {}; E.aviso = ''; E.paso = E.paso === 'revisa' ? 4 : Math.max(1, E.paso - 1); pintarWeb(true); return; }
     // sin paso de «confirmar» en el chat: «Enviar» ya es la confirmación
     if (a === 'enviar') { if (!validar()) { pintarWeb(); return; } marcarUsado('armar'); E.vista = 'chat'; pintarWeb(); pintarChat(); derivar(); return; }
   }
-  // pasa a la siguiente pregunta sin responder (o al final)
-  function siguientePregunta() { var Q = preguntasVisibles(), i = E.pq + 1; while (i < Q.length && respondida(Q[i])) i++; E.pq = i; }
   function marcarUsado(q) { E.msgs.forEach(function (m) { (m.botones || []).forEach(function (b) { if (b.q === q || (q.slice(-1) === ':' && b.q.indexOf(q) === 0)) b.usado = true; }); }); }
   function elegirComercial() {
     decir([{ de: 'bot', t: J.mensajes.elegirComercial, botones: J.comerciales.map(function (c) { return { q: 'com:' + c.id, t: '👩 ' + c.nombre }; }).concat([{ q: 'com:turno', t: '⚡ La primera disponible' }]) }]);

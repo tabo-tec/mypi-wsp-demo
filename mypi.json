@@ -93,58 +93,10 @@
           "foto": "assets/modulos/accidentes.jpg"
         },
         {
-          "id": "seguimiento",
-          "nombre": "Matriz de Seguimiento",
-          "linea": "Todas las acciones de todos los módulos en un lugar",
-          "foto": "assets/modulos/seguimiento.jpg"
-        },
-        {
-          "id": "programa",
-          "nombre": "Programa Anual SST",
-          "linea": "Actividades del año con su avance",
-          "foto": "assets/modulos/programa.jpg"
-        },
-        {
           "id": "salud",
           "nombre": "Salud Ocupacional",
           "linea": "Exámenes médicos, aptitud y descansos",
           "foto": "assets/modulos/salud.jpg"
-        },
-        {
-          "id": "documentos",
-          "nombre": "Matriz de Documentos",
-          "linea": "Procedimientos y políticas con sus versiones",
-          "foto": "assets/modulos/documentos.jpg"
-        },
-        {
-          "id": "comite",
-          "nombre": "Comité SST",
-          "linea": "Miembros, reuniones y actas",
-          "foto": "assets/modulos/comite.jpg"
-        },
-        {
-          "id": "auditorias",
-          "nombre": "Auditorías",
-          "linea": "Programa, hallazgos y no conformidades",
-          "foto": "assets/modulos/auditorias.jpg"
-        },
-        {
-          "id": "equipos",
-          "nombre": "Equipos de Seguridad",
-          "linea": "Extintores, botiquines y equipos de emergencia",
-          "foto": "assets/modulos/equipos.jpg"
-        },
-        {
-          "id": "simulacros",
-          "nombre": "Simulacros",
-          "linea": "Programación y evaluación de simulacros",
-          "foto": "assets/modulos/simulacros.jpg"
-        },
-        {
-          "id": "monitoreo",
-          "nombre": "Monitoreo de Agentes",
-          "linea": "Ruido, polvo, iluminación y otros agentes",
-          "foto": "assets/modulos/monitoreo.jpg"
         },
         {
           "id": "estadisticas",
@@ -153,10 +105,67 @@
           "foto": "assets/modulos/estadisticas.jpg"
         },
         {
+          "id": "seguimiento",
+          "nombre": "Matriz de Seguimiento",
+          "linea": "Todas las acciones de todos los módulos en un lugar",
+          "foto": "assets/modulos/seguimiento.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "programa",
+          "nombre": "Programa Anual SST",
+          "linea": "Actividades del año con su avance",
+          "foto": "assets/modulos/programa.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "documentos",
+          "nombre": "Matriz de Documentos",
+          "linea": "Procedimientos y políticas con sus versiones",
+          "foto": "assets/modulos/documentos.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "comite",
+          "nombre": "Comité SST",
+          "linea": "Miembros, reuniones y actas",
+          "foto": "assets/modulos/comite.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "auditorias",
+          "nombre": "Auditorías",
+          "linea": "Programa, hallazgos y no conformidades",
+          "foto": "assets/modulos/auditorias.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "equipos",
+          "nombre": "Equipos de Seguridad",
+          "linea": "Extintores, botiquines y equipos de emergencia",
+          "foto": "assets/modulos/equipos.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "simulacros",
+          "nombre": "Simulacros",
+          "linea": "Programación y evaluación de simulacros",
+          "foto": "assets/modulos/simulacros.jpg",
+          "proximamente": true
+        },
+        {
+          "id": "monitoreo",
+          "nombre": "Monitoreo de Agentes",
+          "linea": "Ruido, polvo, iluminación y otros agentes",
+          "foto": "assets/modulos/monitoreo.jpg",
+          "proximamente": true
+        },
+        {
           "id": "flota",
           "nombre": "Flota Vehicular",
           "linea": "Vehículos, conductores y sus documentos",
-          "foto": "assets/modulos/flota.jpg"
+          "foto": "assets/modulos/flota.jpg",
+          "proximamente": true
         }
       ],
       "icono": "assets/productos/ssoma.jpg"
