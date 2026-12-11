@@ -23,19 +23,15 @@
       "armar": "Ver soluciones",
       "comercial": "Hablar con comercial"
     },
-    "confirmar": "¿Confirmas tus datos? Toca el botón 👇",
-    "confirmado": "Confirmado",
     "resumen": "¡Listo, *{nombre}*! 🙌 Esto es lo que elegiste:",
-    "derivacion": "*{comercial}*, de nuestro equipo comercial, te escribe en unos minutos con una demo a tu medida.",
-    "derivacionFuera": "*{comercial}*, de nuestro equipo comercial, te escribe {cuando} a primera hora con una demo a tu medida.",
     "comercialDirecto": "¡Claro! 🙌 Le aviso a *{comercial}* y te escribe en unos minutos.",
     "comercialDirectoFuera": "¡Claro! 🙌 Le aviso a *{comercial}* y te escribe {cuando} a primera hora.",
     "pasos": {
-      "1": "¿Qué quieres resolver hoy? Elige un producto.",
-      "2": "Marca los módulos que te interesan. ¡Luego los vemos en la demo!",
-      "3": "Cuéntame de tu empresa: así la demo se parece a tu operación.",
-      "4": "Solo tu nombre y tu correo. Nada de spam, prometido 🤞",
-      "revisa": "Revisa que todo esté bien y envíalo."
+      "1": "Primero, ¿a quién le enviamos la información? Así te escribe la persona correcta 🙌",
+      "2": "Gracias, {nombre}. ¿Qué quiere resolver {empresa}? Elige un producto.",
+      "3": "Marca los módulos que le interesan a {empresa}. ¡Luego los vemos en la demo!",
+      "4": "Unas preguntas rápidas para que la demo se parezca a {empresa}.",
+      "revisa": "Revisa que todo esté bien y envíalo, {nombre}."
     },
     "otraVia": "¿Prefieres hablar con una persona?",
     "elegirComercial": "¿Con quién de nuestro equipo quieres hablar?",
@@ -44,7 +40,8 @@
     "correoMal": "Ese correo no parece válido 🤔. Escríbelo así: nombre@empresa.com",
     "presentaComercial": "¡Hola, *{nombre}*! Soy *{comercial}*, de Myper 😊. Ya vi lo que te interesa; en unos minutos te escribo por aquí.",
     "presentaComercialFuera": "¡Hola, *{nombre}*! Soy *{comercial}*, de Myper 😊. Te escribo {cuando} a primera hora para coordinar tu demo.",
-    "noEntiendo": "Mmm, eso no lo sé responder todavía 🙈. Puedes ver nuestras soluciones o hablar con una persona del equipo 👇"
+    "noEntiendo": "Mmm, eso no lo sé responder todavía 🙈. Puedes ver nuestras soluciones o hablar con una persona del equipo 👇",
+    "pideEmpresa": "¿Y de qué empresa nos escribes, *{nombre}*? 🏢"
   },
   "productos": [
     {
@@ -69,7 +66,7 @@
           "id": "petar",
           "nombre": "PETAR",
           "linea": "Permisos de trabajos de alto riesgo",
-          "foto": "assets/modulos/petar.svg"
+          "foto": "assets/modulos/petar.jpg"
         },
         {
           "id": "epp",
@@ -99,69 +96,70 @@
           "id": "seguimiento",
           "nombre": "Matriz de Seguimiento",
           "linea": "Todas las acciones de todos los módulos en un lugar",
-          "foto": "assets/modulos/seguimiento.svg"
+          "foto": "assets/modulos/seguimiento.jpg"
         },
         {
           "id": "programa",
           "nombre": "Programa Anual SST",
           "linea": "Actividades del año con su avance",
-          "foto": "assets/modulos/programa.svg"
+          "foto": "assets/modulos/programa.jpg"
         },
         {
           "id": "salud",
           "nombre": "Salud Ocupacional",
           "linea": "Exámenes médicos, aptitud y descansos",
-          "foto": "assets/modulos/salud.svg"
+          "foto": "assets/modulos/salud.jpg"
         },
         {
           "id": "documentos",
           "nombre": "Matriz de Documentos",
           "linea": "Procedimientos y políticas con sus versiones",
-          "foto": "assets/modulos/documentos.svg"
+          "foto": "assets/modulos/documentos.jpg"
         },
         {
           "id": "comite",
           "nombre": "Comité SST",
           "linea": "Miembros, reuniones y actas",
-          "foto": "assets/modulos/comite.svg"
+          "foto": "assets/modulos/comite.jpg"
         },
         {
           "id": "auditorias",
           "nombre": "Auditorías",
           "linea": "Programa, hallazgos y no conformidades",
-          "foto": "assets/modulos/auditorias.svg"
+          "foto": "assets/modulos/auditorias.jpg"
         },
         {
           "id": "equipos",
           "nombre": "Equipos de Seguridad",
           "linea": "Extintores, botiquines y equipos de emergencia",
-          "foto": "assets/modulos/equipos.svg"
+          "foto": "assets/modulos/equipos.jpg"
         },
         {
           "id": "simulacros",
           "nombre": "Simulacros",
           "linea": "Programación y evaluación de simulacros",
-          "foto": "assets/modulos/simulacros.svg"
+          "foto": "assets/modulos/simulacros.jpg"
         },
         {
           "id": "monitoreo",
           "nombre": "Monitoreo de Agentes",
           "linea": "Ruido, polvo, iluminación y otros agentes",
-          "foto": "assets/modulos/monitoreo.svg"
+          "foto": "assets/modulos/monitoreo.jpg"
         },
         {
           "id": "estadisticas",
           "nombre": "Estadísticas de Seguridad",
           "linea": "Índices y registro de la R.M. 050",
-          "foto": "assets/modulos/estadisticas.svg"
+          "foto": "assets/modulos/estadisticas.jpg"
         },
         {
           "id": "flota",
           "nombre": "Flota Vehicular",
           "linea": "Vehículos, conductores y sus documentos",
-          "foto": "assets/modulos/flota.svg"
+          "foto": "assets/modulos/flota.jpg"
         }
-      ]
+      ],
+      "icono": "assets/productos/ssoma.jpg"
     },
     {
       "id": "gp",
@@ -173,27 +171,28 @@
           "id": "homologacion",
           "nombre": "Homologación de contratistas",
           "linea": "Requisitos por empresa, trabajador y vehículo",
-          "foto": "assets/modulos/homologacion.svg"
+          "foto": "assets/modulos/homologacion.jpg"
         },
         {
           "id": "portal",
           "nombre": "Portal del proveedor",
           "linea": "El contratista sube y renueva sus documentos",
-          "foto": "assets/modulos/portal.svg"
+          "foto": "assets/modulos/portal.jpg"
         },
         {
           "id": "visitas",
           "nombre": "Visitas",
           "linea": "Ingreso de visitas y terceros a la sede",
-          "foto": "assets/modulos/visitas.svg"
+          "foto": "assets/modulos/visitas.jpg"
         },
         {
           "id": "dashboard",
           "nombre": "Dashboard de proveedores",
           "linea": "Quién está habilitado y qué vence",
-          "foto": "assets/modulos/dashboard.svg"
+          "foto": "assets/modulos/dashboard.jpg"
         }
-      ]
+      ],
+      "icono": "assets/productos/gp.jpg"
     },
     {
       "id": "gh",
@@ -205,52 +204,54 @@
           "id": "colaboradores",
           "nombre": "Ficha del colaborador",
           "linea": "Datos laborales y personales al día",
-          "foto": "assets/modulos/colaboradores.svg"
+          "foto": "assets/modulos/colaboradores.jpg"
         },
         {
           "id": "legajos",
           "nombre": "Legajo digital",
           "linea": "Documentos de cada colaborador en un solo lugar",
-          "foto": "assets/modulos/legajos.svg"
+          "foto": "assets/modulos/legajos.jpg"
         },
         {
           "id": "ausentismos",
           "nombre": "Ausentismos",
           "linea": "Licencias, permisos y descansos",
-          "foto": "assets/modulos/ausentismos.svg"
+          "foto": "assets/modulos/ausentismos.jpg"
         },
         {
           "id": "vacaciones",
           "nombre": "Vacaciones",
           "linea": "Solicitudes, aprobaciones y saldos",
-          "foto": "assets/modulos/vacaciones.svg"
+          "foto": "assets/modulos/vacaciones.jpg"
         },
         {
           "id": "capacitaciones_gh",
           "nombre": "Capacitaciones",
           "linea": "Cursos, evaluaciones y seguimiento",
-          "foto": "assets/modulos/capacitaciones_gh.svg"
+          "foto": "assets/modulos/capacitaciones_gh.jpg"
         },
         {
           "id": "asistencia",
           "nombre": "Control de asistencia",
           "linea": "Marcaciones y horas trabajadas",
-          "foto": "assets/modulos/asistencia.svg"
+          "foto": "assets/modulos/asistencia.jpg"
         },
         {
           "id": "portal_trabajador",
           "nombre": "Portal del trabajador",
           "linea": "Cada colaborador ve y pide lo suyo",
-          "foto": "assets/modulos/portal_trabajador.svg"
+          "foto": "assets/modulos/portal_trabajador.jpg"
         }
-      ]
+      ],
+      "icono": "assets/productos/gh.jpg"
     },
     {
       "id": "medida",
       "nombre": "Desarrollo a medida",
       "linea": "Una app o sistema hecho para tu empresa",
       "sigla": "</>",
-      "modulos": []
+      "modulos": [],
+      "icono": "assets/productos/medida.jpg"
     }
   ],
   "preguntas": [
@@ -309,22 +310,22 @@
         {
           "v": "1-20",
           "t": "1 a 20",
-          "s": "Equipo pequeño"
+          "ic": "👤"
         },
         {
           "v": "21-100",
           "t": "21 a 100",
-          "s": "Empresa mediana"
+          "ic": "👥"
         },
         {
           "v": "101-500",
           "t": "101 a 500",
-          "s": "Empresa grande"
+          "ic": "🏢"
         },
         {
           "v": "500+",
           "t": "Más de 500",
-          "s": "Varias operaciones"
+          "ic": "🌎"
         }
       ]
     },
@@ -339,31 +340,38 @@
       "ops": [
         {
           "v": "altura",
-          "t": "En altura"
+          "t": "En altura",
+          "ic": "🪜"
         },
         {
           "v": "caliente",
-          "t": "En caliente"
+          "t": "En caliente",
+          "ic": "🔥"
         },
         {
           "v": "confinado",
-          "t": "Espacio confinado"
+          "t": "Espacio confinado",
+          "ic": "🕳️"
         },
         {
           "v": "electrico",
-          "t": "Eléctrico"
+          "t": "Eléctrico",
+          "ic": "⚡"
         },
         {
           "v": "izaje",
-          "t": "Izaje de cargas"
+          "t": "Izaje de cargas",
+          "ic": "🏗️"
         },
         {
           "v": "excavacion",
-          "t": "Excavación"
+          "t": "Excavación",
+          "ic": "⛏️"
         },
         {
           "v": "ninguno",
-          "t": "Ninguno"
+          "t": "Ninguno",
+          "ic": "✅"
         }
       ]
     },
@@ -378,35 +386,43 @@
       "ops": [
         {
           "v": "accidentes",
-          "t": "Accidentes e investigaciones"
+          "t": "Accidentes e investigaciones",
+          "ic": "🚑"
         },
         {
           "v": "capacitaciones",
-          "t": "Capacitaciones y sus firmas"
+          "t": "Capacitaciones y sus firmas",
+          "ic": "🎓"
         },
         {
           "v": "epp",
-          "t": "Entrega de EPP"
+          "t": "Entrega de EPP",
+          "ic": "🦺"
         },
         {
           "v": "permisos",
-          "t": "ATS y permisos de trabajo"
+          "t": "ATS y permisos de trabajo",
+          "ic": "📝"
         },
         {
           "v": "inspecciones",
-          "t": "Inspecciones"
+          "t": "Inspecciones",
+          "ic": "🔍"
         },
         {
           "v": "sunafil",
-          "t": "Fiscalización SUNAFIL"
+          "t": "Fiscalización SUNAFIL",
+          "ic": "⚖️"
         },
         {
           "v": "indicadores",
-          "t": "Indicadores para gerencia"
+          "t": "Indicadores para gerencia",
+          "ic": "📊"
         },
         {
           "v": "iperc",
-          "t": "Matriz IPERC"
+          "t": "Matriz IPERC",
+          "ic": "⚠️"
         }
       ]
     },
@@ -421,19 +437,23 @@
       "ops": [
         {
           "v": "homologar",
-          "t": "Homologar contratistas"
+          "t": "Homologar contratistas",
+          "ic": "✅"
         },
         {
           "v": "vencimientos",
-          "t": "Documentos que vencen"
+          "t": "Documentos que vencen",
+          "ic": "📅"
         },
         {
           "v": "ingreso",
-          "t": "Controlar el ingreso a la sede"
+          "t": "Controlar el ingreso a la sede",
+          "ic": "🚪"
         },
         {
           "v": "vehiculos",
-          "t": "Documentos de vehículos"
+          "t": "Documentos de vehículos",
+          "ic": "🚚"
         }
       ]
     },
@@ -448,19 +468,23 @@
       "ops": [
         {
           "v": "legajos",
-          "t": "Legajos en papel"
+          "t": "Legajos en papel",
+          "ic": "📁"
         },
         {
           "v": "vacaciones",
-          "t": "Vacaciones y saldos"
+          "t": "Vacaciones y saldos",
+          "ic": "🏖️"
         },
         {
           "v": "ausentismos",
-          "t": "Ausentismos"
+          "t": "Ausentismos",
+          "ic": "🤒"
         },
         {
           "v": "asistencia",
-          "t": "Control de asistencia"
+          "t": "Control de asistencia",
+          "ic": "⏰"
         }
       ]
     },
@@ -471,30 +495,36 @@
       "ops": [
         {
           "v": "gerente",
-          "t": "Gerente o dueño"
+          "t": "Gerente o dueño",
+          "ic": "👔"
         },
         {
           "v": "sst",
-          "t": "Jefe o Responsable SST"
+          "t": "Jefe o Responsable SST",
+          "ic": "🦺"
         },
         {
           "v": "supervisor",
-          "t": "Supervisor"
+          "t": "Supervisor",
+          "ic": "👷"
         },
         {
           "v": "rrhh",
-          "t": "Recursos humanos"
+          "t": "Recursos humanos",
+          "ic": "🧑‍💼"
         },
         {
           "v": "medico",
-          "t": "Médico ocupacional"
+          "t": "Médico ocupacional",
+          "ic": "🩺"
         },
         {
           "v": "logistica",
           "t": "Logística o compras",
           "para": [
             "gp"
-          ]
+          ],
+          "ic": "📦"
         }
       ]
     }
@@ -553,21 +583,25 @@
         "id": "empresa",
         "etiqueta": "Tu empresa",
         "tipo": "text",
-        "obligatorio": false,
+        "obligatorio": true,
         "ejemplo": "Minera Santa Rosa"
       }
     ]
   },
   "respuestas": [
     {
+      "categoria": "Precio y contrato",
+      "ejemplo": "¿Cuánto cuesta?",
       "claves": [
         "precio",
         "costo",
         "cuanto cuesta",
-        "cuánto cuesta",
+        "cuanto vale",
         "tarifa",
-        "plan",
-        "licencia"
+        "licencia",
+        "cotizacion",
+        "cotizar",
+        "presupuesto"
       ],
       "texto": "El precio depende de los módulos y de cuántos trabajadores tienen 💰. Elige tus módulos en «Ver soluciones» y te enviamos una propuesta a tu medida.",
       "botones": [
@@ -576,55 +610,297 @@
       ]
     },
     {
+      "categoria": "Precio y contrato",
+      "ejemplo": "¿Cómo se paga?",
+      "claves": [
+        "forma de pago",
+        "pagar",
+        "pago mensual",
+        "pago anual",
+        "factura",
+        "tarjeta",
+        "transferencia"
+      ],
+      "texto": "Puedes pagar mensual o anual, por transferencia, y te emitimos factura 🧾. El detalle va en la propuesta.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Precio y contrato",
+      "ejemplo": "¿Hay plazo mínimo de contrato?",
+      "claves": [
+        "contrato",
+        "plazo minimo",
+        "permanencia",
+        "cancelar",
+        "me puedo salir"
+      ],
+      "texto": "Trabajamos con contratos anuales y te acompañamos desde el primer día 🤝. Las condiciones exactas te las explica comercial.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Precio y contrato",
+      "ejemplo": "¿Cuántos usuarios incluye?",
+      "claves": [
+        "usuarios",
+        "cuantos usuarios",
+        "cantidad de usuarios",
+        "licencias por usuario"
+      ],
+      "texto": "El precio va por trabajadores, no por usuarios: tu equipo SST, supervisores y trabajadores pueden entrar 👥.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Demo y prueba",
+      "ejemplo": "¿Me pueden dar una demo?",
       "claves": [
         "demo",
-        "prueba",
-        "probar",
-        "ver el sistema",
         "presentacion",
-        "presentación"
+        "ver el sistema",
+        "reunion",
+        "mostrar"
       ],
-      "texto": "¡Claro! Con lo que armes te preparamos una demo con tu rubro y tus módulos 🎯.",
+      "texto": "¡Claro! Con lo que elijas te preparamos una demo con tu rubro y tus módulos 🎯.",
       "botones": [
         "armar"
       ]
     },
     {
+      "categoria": "Demo y prueba",
+      "ejemplo": "¿Tienen prueba gratis?",
+      "claves": [
+        "prueba gratis",
+        "gratis",
+        "probar",
+        "periodo de prueba",
+        "trial"
+      ],
+      "texto": "Tenemos una prueba guiada para empresas que ya vieron la demo 🧪. Primero agendamos la demo y comercial te habilita la prueba.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Sobre Myper",
+      "ejemplo": "¿Qué es Myper?",
+      "claves": [
+        "que es myper",
+        "quienes son",
+        "quien es myper",
+        "empresa myper",
+        "a que se dedican"
+      ],
+      "texto": "Myper es una empresa peruana de software 🇵🇪. Ayudamos a las empresas con su Seguridad y Salud (*MYPER SSOMA*), sus contratistas (*MYPER GP*) y su gente (*MYPER GH*).",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Sobre Myper",
+      "ejemplo": "¿Con qué empresas trabajan?",
+      "claves": [
+        "clientes",
+        "referencias",
+        "quien los usa",
+        "casos de exito",
+        "trabajan con"
+      ],
+      "texto": "Trabajamos con empresas de minería, construcción, agroindustria, pesca, energía y servicios 🏗️. En la demo te mostramos casos de tu rubro.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Sobre Myper",
+      "ejemplo": "¿Dónde están ubicados?",
+      "claves": [
+        "donde estan",
+        "oficina",
+        "ubicacion",
+        "direccion",
+        "lima",
+        "provincia"
+      ],
+      "texto": "Estamos en Lima y atendemos a todo el Perú de forma remota 📍. Si hace falta, vamos a tu sede.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Sobre Myper",
+      "ejemplo": "¿Quién eres?",
+      "claves": [
+        "mypi",
+        "quien eres",
+        "eres un robot",
+        "eres humano",
+        "bot"
+      ],
+      "texto": "Soy *Mypi* 🐱, el asistente de Myper. Te ayudo a ver nuestras soluciones y te conecto con una persona del equipo.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Productos",
+      "ejemplo": "¿Qué productos tienen?",
       "claves": [
         "modulo",
-        "módulo",
-        "que hacen",
-        "qué hacen",
         "que ofrecen",
-        "qué ofrecen",
-        "producto",
+        "que hacen",
+        "productos",
+        "soluciones",
         "sistema"
       ],
-      "texto": "Tenemos *MYPER SSOMA* (Seguridad y Salud), *MYPER GP* (contratistas) y *MYPER GH* (tu gente), y también desarrollamos a medida. En «Ver soluciones» ves cada módulo con su foto 👇",
+      "texto": "Tenemos *MYPER SSOMA* (Seguridad y Salud), *MYPER GP* (contratistas) y *MYPER GH* (tu gente), y también desarrollamos a medida. En «Ver soluciones» ves cada módulo 👇",
       "botones": [
         "armar"
       ]
     },
     {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Tienen Matriz IPERC?",
       "claves": [
         "iperc",
-        "ats",
-        "petar",
-        "epp",
-        "capacitacion",
-        "capacitación",
-        "inspeccion",
-        "inspección",
-        "accidente",
-        "sst",
-        "seguridad"
+        "matriz de riesgos",
+        "peligros"
       ],
-      "texto": "Eso lo cubre *MYPER SSOMA* ✅. Márcalo en «Ver soluciones» y lo vemos en la demo.",
+      "texto": "La *Matriz IPERC* de MYPER SSOMA identifica peligros y riesgos por puesto y actividad, con sus controles y firmas ⚠️.",
       "botones": [
         "armar"
       ]
     },
     {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Cómo funciona el ATS?",
+      "claves": [
+        "ats",
+        "analisis de trabajo seguro"
+      ],
+      "texto": "Con el *ATS* la cuadrilla firma desde el celular, el supervisor autoriza y el SST lo cierra, todo con su PDF 📝.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Manejan PETAR?",
+      "claves": [
+        "petar",
+        "permiso de trabajo",
+        "trabajo en altura",
+        "trabajo en caliente",
+        "espacio confinado"
+      ],
+      "texto": "El *PETAR* se emite desde el ATS, con sus controles y las firmas de quien autoriza ✍️. Cubre altura, caliente, confinado, izaje y más.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Controlan la entrega de EPP?",
+      "claves": [
+        "epp",
+        "equipos de proteccion",
+        "almacen",
+        "entrega de epp"
+      ],
+      "texto": "En *Gestión de EPP* el trabajador pide, el SST aprueba, almacén entrega y el trabajador firma 🦺. Además te avisa qué EPP vence.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Llevan las capacitaciones?",
+      "claves": [
+        "capacitacion",
+        "charla",
+        "induccion",
+        "curso",
+        "certificado"
+      ],
+      "texto": "En *Capacitaciones* planificas el año, tomas asistencia, evalúas y emites certificados 🎓. También las charlas de 5 minutos.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Hacen inspecciones con checklist?",
+      "claves": [
+        "inspeccion",
+        "checklist",
+        "extintor",
+        "botiquin"
+      ],
+      "texto": "En *Inspecciones* registras checklists de equipos y lugares desde el celular, con foto y hallazgos que se levantan 🔍.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Cómo registran un accidente?",
+      "claves": [
+        "accidente",
+        "incidente",
+        "investigacion",
+        "evento"
+      ],
+      "texto": "En *Accidentes e Incidentes* el trabajador reporta, el SST clasifica e investiga y se siguen las acciones correctivas 🚑.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Tienen Salud Ocupacional?",
+      "claves": [
+        "salud ocupacional",
+        "emo",
+        "examen medico",
+        "descanso medico",
+        "medico"
+      ],
+      "texto": "*Salud Ocupacional* lleva los exámenes médicos (EMO), su aptitud, los descansos y la vigilancia médica 🩺, sin exponer datos clínicos.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Módulos SSOMA",
+      "ejemplo": "¿Tienen indicadores para gerencia?",
+      "claves": [
+        "indicadores",
+        "dashboard",
+        "estadisticas",
+        "reportes",
+        "gerencia",
+        "kpi"
+      ],
+      "texto": "Cada módulo trae su *Panel de Control* con indicadores (frecuencia, gravedad, días sin accidentes…) listos para gerencia 📊.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Productos",
+      "ejemplo": "¿Pueden controlar a mis contratistas?",
       "claves": [
         "contratista",
         "proveedor",
@@ -636,6 +912,262 @@
       ]
     },
     {
+      "categoria": "Productos",
+      "ejemplo": "¿Tienen algo para Recursos Humanos?",
+      "claves": [
+        "vacaciones",
+        "legajo",
+        "planilla",
+        "recursos humanos",
+        "rrhh",
+        "asistencia",
+        "ausentismo"
+      ],
+      "texto": "Eso lo cubre *MYPER GH* 👥: ficha del colaborador, legajo digital, vacaciones, ausentismos y asistencia.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Productos",
+      "ejemplo": "¿Hacen desarrollos a medida?",
+      "claves": [
+        "a medida",
+        "personalizado",
+        "desarrollo",
+        "app propia",
+        "sistema propio"
+      ],
+      "texto": "¡Sí! También desarrollamos apps y sistemas a medida 💻. Elige «Desarrollo a medida» en «Ver soluciones» y cuéntanos qué necesitas.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Ley y normas",
+      "ejemplo": "¿Me sirve para SUNAFIL?",
+      "claves": [
+        "sunafil",
+        "fiscalizacion",
+        "multa",
+        "inspector de trabajo"
+      ],
+      "texto": "MYPER SSOMA te deja todo listo para una fiscalización de *SUNAFIL*: registros, firmas y evidencias en un clic ⚖️.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Ley y normas",
+      "ejemplo": "¿Cumple la Ley 29783?",
+      "claves": [
+        "29783",
+        "ley de seguridad",
+        "005-2012",
+        "ley sst"
+      ],
+      "texto": "Sí: está pensado para cumplir la *Ley 29783* y su reglamento (D.S. 005-2012-TR) ✅.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Ley y normas",
+      "ejemplo": "¿Genera los registros de la R.M. 050?",
+      "claves": [
+        "050-2013",
+        "registros obligatorios",
+        "rm 050",
+        "r.m. 050"
+      ],
+      "texto": "Genera los registros obligatorios de la *R.M. 050-2013-TR* en PDF, con los datos de tu empresa 📄.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Ley y normas",
+      "ejemplo": "¿Sirve para ISO 45001?",
+      "claves": [
+        "iso 45001",
+        "iso",
+        "certificacion",
+        "auditoria"
+      ],
+      "texto": "Te ayuda con *ISO 45001*: el ciclo planificar, hacer, verificar y actuar queda registrado en la plataforma 🔄.",
+      "botones": [
+        "armar"
+      ]
+    },
+    {
+      "categoria": "Cómo funciona",
+      "ejemplo": "¿Funciona en el celular?",
+      "claves": [
+        "celular",
+        "app",
+        "movil",
+        "android",
+        "iphone",
+        "tablet"
+      ],
+      "texto": "Funciona en el celular 📱: los trabajadores firman y registran desde su teléfono, y el SST lo ve todo en la computadora.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Cómo funciona",
+      "ejemplo": "¿Funciona sin internet?",
+      "claves": [
+        "sin internet",
+        "offline",
+        "sin señal",
+        "mina",
+        "campo"
+      ],
+      "texto": "La app del celular registra en campo y sincroniza cuando vuelve la señal 📶 (lo vemos según tu operación).",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Cómo funciona",
+      "ejemplo": "¿Cómo se firma?",
+      "claves": [
+        "firma",
+        "firma digital",
+        "firmar"
+      ],
+      "texto": "Las firmas se hacen con el dedo en el celular, con foto o con la firma guardada de cada persona ✍️, según lo que configure tu empresa.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Cómo funciona",
+      "ejemplo": "¿Hay que instalar algo?",
+      "claves": [
+        "nube",
+        "servidor",
+        "instalar",
+        "donde se guarda"
+      ],
+      "texto": "Está en la nube ☁️: no instalas nada, entras desde el navegador o la app.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Cómo funciona",
+      "ejemplo": "¿Mis datos están seguros?",
+      "claves": [
+        "seguridad de datos",
+        "datos personales",
+        "confidencial",
+        "privacidad",
+        "29733",
+        "datos seguros",
+        "estan seguros",
+        "seguros",
+        "proteccion de datos"
+      ],
+      "texto": "Tus datos están protegidos y cumplimos la *Ley 29733* de datos personales 🔒. Cada persona ve solo lo que su perfil permite.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Implementación",
+      "ejemplo": "¿Puedo pasar mis datos de Excel?",
+      "claves": [
+        "excel",
+        "migrar",
+        "importar",
+        "carga masiva",
+        "mis datos actuales",
+        "pasar mis datos",
+        "datos de excel",
+        "hoja de calculo"
+      ],
+      "texto": "Sí, cargamos tu información desde Excel: trabajadores, matrices, EPP y más 📥. Te ayudamos en la implementación.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Implementación",
+      "ejemplo": "¿Se integra con mi ERP?",
+      "claves": [
+        "integracion",
+        "integrar",
+        "erp",
+        "sap",
+        "api",
+        "conectar"
+      ],
+      "texto": "Se puede integrar con tu planilla o ERP 🔌. Lo vemos con nuestro equipo técnico según tu caso.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Implementación",
+      "ejemplo": "¿Cuánto demora la implementación?",
+      "claves": [
+        "cuanto demora",
+        "implementacion",
+        "implementar",
+        "tiempo",
+        "cuando empiezo"
+      ],
+      "texto": "Una implementación típica toma de 2 a 4 semanas, según los módulos y tus datos ⏱️.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Implementación",
+      "ejemplo": "¿Capacitan a mi personal?",
+      "claves": [
+        "capacitar al personal",
+        "entrenamiento",
+        "aprender a usar",
+        "manual",
+        "tutorial"
+      ],
+      "texto": "Capacitamos a tu equipo y te dejamos videos y guías de cada módulo 🎬.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Implementación",
+      "ejemplo": "¿Qué soporte tienen?",
+      "claves": [
+        "soporte",
+        "ayuda",
+        "problema",
+        "falla",
+        "atencion"
+      ],
+      "texto": "Tienes soporte de nuestro equipo por WhatsApp, correo y Teams 🛟.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Contacto",
+      "ejemplo": "Quiero hablar con un asesor",
       "claves": [
         "asesor",
         "persona",
@@ -646,27 +1178,48 @@
         "vendedor",
         "hablar con"
       ],
-      "texto": null,
+      "botones": [
+        "armar",
+        "comercial"
+      ],
       "accion": "comercial"
     },
     {
+      "categoria": "Contacto",
+      "ejemplo": "¿En qué horario atienden?",
+      "claves": [
+        "horario",
+        "a que hora",
+        "atienden"
+      ],
+      "texto": "Comercial atiende de lunes a viernes; si escribes fuera de horario, te responden a primera hora 🕘.",
+      "botones": [
+        "armar",
+        "comercial"
+      ]
+    },
+    {
+      "categoria": "Conversación",
+      "ejemplo": "Gracias",
       "claves": [
         "gracias",
         "genial",
         "perfecto",
-        "ok",
+        "excelente",
         "listo"
       ],
       "texto": "¡A ti! 😊 Aquí estoy si necesitas algo más.",
       "botones": []
     },
     {
+      "categoria": "Conversación",
+      "ejemplo": "Hola",
       "claves": [
         "hola",
         "buenas",
         "buenos dias",
-        "buenos días",
-        "buenas tardes"
+        "buenas tardes",
+        "buenas noches"
       ],
       "texto": "¡Hola de nuevo! 👋 ¿Vemos nuestras soluciones?",
       "botones": [

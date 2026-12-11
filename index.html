@@ -1,1 +1,195 @@
-<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=simulacion/"><title>Myper</title><a href="simulacion/">Abrir</a>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mypi en WhatsApp · propuesta</title>
+<meta name="claude:search" content="Propuesta comercial de un bot de WhatsApp con Mypi, la mascota de Myper, que atiende a los prospectos, les abre una mini web de cuatro pasos para elegir un producto, sus módulos y contar de su empresa, y los deriva por turnos a comercial ya calificados. Incluye capturas de la simulación, arquitectura, trámites con Meta, costos, riesgos y métricas.">
+<script>try{var t=localStorage.getItem('mypi_tema');if(t)document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: propuesta de producto, clara y con ganas de venderse; corta.
+   IDEA: la conversación de WhatsApp que se vuelve ficha de comercial.
+   PICTURE: el celular con el recorrido real de la simulación.
+   COLOUR and TYPE: azul de Myper (#2563eb, #0b1a3d), blanco y verde de WhatsApp como acento; Inter.
+   LAYOUT: portada con el celular, bandas a todo el ancho, tira de capturas, tablas que se apilan en el celular. */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#eef3fd;--ink:#0f172a;--ink2:#475569;--azul:#2563eb;--noche:#0b1a3d;--wa:#00a884;--borde:#dbe3f0;--card:#fff}
+:root[data-tema=oscuro]{color-scheme:dark;--bg:#0b1220;--bg2:#111a2e;--ink:#e2e8f0;--ink2:#94a3b8;--borde:#24324f;--card:#131c31}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:var(--azul)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--bg2)}
+.hero{background:linear-gradient(160deg,var(--noche),#1d4ed8 70%,#38bdf8 130%);color:#fff}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance;letter-spacing:-.8px}
+.hero p{font-size:18px;opacity:.9;max-width:560px;margin:0 0 22px}
+.hero-img{display:flex;justify-content:center}.hero-img img{width:min(380px,90%);border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1d4ed8;font-weight:800;border-radius:14px;padding:13px 18px;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.btn2{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.top{position:sticky;top:0;z-index:5;background:var(--noche);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.top b{font-size:15px}.top nav{display:flex;gap:14px;overflow-x:auto;flex:1}.top nav a{color:#cbd5e1;text-decoration:none;font-size:13px;white-space:nowrap}
+.tema{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+:root[data-tema=oscuro] .sol,:root:not([data-tema=oscuro]) .luna{display:none}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance;letter-spacing:-.5px}
+.lead{color:var(--ink2);font-size:17px;max-width:760px;margin:0 0 24px}
+.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.tira figure{flex:none;width:220px;margin:0;scroll-snap-align:start}.tira img{width:100%;border-radius:22px;box-shadow:0 16px 30px -18px rgba(15,23,42,.6)}
+.tira figcaption{font-size:13px;color:var(--ink2);margin-top:8px}.tira b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--borde);border-radius:18px;padding:18px 20px}
+.c h3{margin:0 0 6px;font-size:17px}.c p,.c li{color:var(--ink2);font-size:15px;margin:0}.c ul{margin:6px 0 0;padding-left:18px}
+.num{font-size:34px;font-weight:800;color:var(--azul);line-height:1}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--borde);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--borde);font-size:15px;vertical-align:top}th{background:var(--bg2);font-size:13px;color:var(--ink2)}
+.flujo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.flujo div{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:14px;position:relative;font-size:14px;color:var(--ink2)}
+.flujo b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.flujo div::before{counter-increment:f;content:counter(f);position:absolute;top:-12px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.arq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.arq div{border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--borde);font-size:14px;color:var(--ink2)}.arq b{display:block;color:var(--ink)}
+.arq .wa{border-color:var(--wa)}.nota{font-size:13px;color:var(--ink2);margin-top:14px}
+footer{background:var(--noche);color:#cbd5e1;font-size:13px}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr}.flujo,.arq{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.flujo,.arq{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><b>Mypi en WhatsApp</b><nav class="scroll"><a href="#problema">Problema</a><a href="#recorrido">Recorrido</a><a href="#capta">Qué capta</a><a href="#arquitectura">Arquitectura</a><a href="#meta">Meta</a><a href="#costos">Costos</a><a href="#riesgos">Riesgos</a><a href="#medir">Qué medir</a><a href="#pasos">Siguientes pasos</a></nav>
+<button type="button" class="tema" data-q="tema" aria-label="Cambiar entre modo claro y oscuro"><span class="sol">☀️ Claro</span><span class="luna">🌙 Oscuro</span></button></div>
+
+<section class="band hero"><div class="in">
+ <div><h1>Mypi recibe a tus prospectos por WhatsApp y se los entrega a comercial ya calificados</h1>
+ <p>El prospecto escribe, Mypi lo saluda y le abre una mini web de Myper con 4 pasos: a quién le enviamos la información (nombre, correo y empresa), el producto, los módulos y su empresa (con toques). También puede escribir lo que quiera y elegir con quién de comercial hablar. Al enviar, por turnos, Kelly o Nicole lo atiende con toda la ficha llena.</p>
+ <div class="acts"><a class="btn" href="simulacion/index.html">▶ Probar la simulación</a><a class="btn btn2" href="#recorrido">Ver el recorrido</a></div></div>
+ <div class="hero-img"><img src="img/b-saludo.webp" alt="Mypi saluda en WhatsApp con los botones Ver soluciones y Hablar con comercial"></div>
+</div></section>
+
+<section class="band" id="problema"><div class="in">
+ <h2>Problema: comercial empieza cada conversación desde cero</h2>
+ <p class="lead">Hoy no hay respuestas automáticas. En cada chat nuevo, comercial pregunta a mano qué producto busca el prospecto, qué módulos, de qué rubro es, cuántos trabajadores tiene y qué le duele. Eso toma varios mensajes, depende del horario y no queda registrado igual para todos.</p>
+ <div class="grid">
+  <div class="c"><h3>Lo que se pierde</h3><ul><li>Prospectos que escriben de noche o el fin de semana y no reciben respuesta.</li><li>Datos sueltos en el chat de cada comercial.</li><li>La demo arranca sin saber qué le importa al cliente.</li></ul></div>
+  <div class="c"><h3>Lo que cambia con Mypi</h3><ul><li>Respuesta al instante, a cualquier hora.</li><li>La misma ficha para todos: producto, módulos, empresa, dolor y rol.</li><li>Comercial entra directo a una demo a la medida.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="recorrido"><div class="in">
+ <h2>Recorrido: del primer mensaje a comercial, en un minuto</h2>
+ <p class="lead">Así se ve en la <a href="simulacion/index.html">simulación</a>. Todo lo que dice Mypi y todo lo que se elige sale de un solo archivo, <b>mypi.json</b>.</p>
+ <div class="flujo">
+  <div><b>Mypi saluda</b>Con el botón «Ver soluciones»; en otro mensaje, «Hablar con comercial». Responde además un banco de 41 preguntas.</div>
+  <div><b>A quién le enviamos la información</b>Lo primero: nombre, correo y empresa, los tres obligatorios (el nombre del perfil de WhatsApp no es confiable). El celular lo da WhatsApp.</div>
+  <div><b>Producto y módulos</b>MYPER SSOMA, GP, GH o a medida, cada uno con su ícono 3D; luego sus módulos, cada uno con su ícono del mismo estilo.</div>
+  <div><b>Su empresa</b>Las preguntas del Try Me, una a la vez y en píldoras, llamando a la persona y a su empresa por su nombre; y la autorización de la Ley 29733.</div>
+  <div><b>Vuelve al chat</b>Recibe su resumen y la comercial se presenta con su retrato. Sus respuestas quedan guardadas: si Myper aprueba, con ellas se arma su Try Me.</div>
+ </div>
+ <div class="tira" style="margin-top:26px">
+  <figure><img src="img/c-contacto.webp" alt="Paso 1 · a quién le enviamos la información" loading="lazy"><figcaption><b>Paso 1</b> · a quién le enviamos la información</figcaption></figure>
+  <figure><img src="img/d-producto.webp" alt="Paso 2 · producto" loading="lazy"><figcaption><b>Paso 2</b> · producto</figcaption></figure>
+  <figure><img src="img/e-modulos.webp" alt="Paso 3 · módulos" loading="lazy"><figcaption><b>Paso 3</b> · módulos</figcaption></figure>
+  <figure><img src="img/f-empresa-rubro.webp" alt="Paso 4 · su empresa, una pregunta a la vez" loading="lazy"><figcaption><b>Paso 4</b> · su empresa, una pregunta a la vez</figcaption></figure>
+  <figure><img src="img/h-empresa-listo.webp" alt="Paso 4 · listo" loading="lazy"><figcaption><b>Paso 4</b> · listo</figcaption></figure>
+  <figure><img src="img/i-revisa.webp" alt="Revisa · antes de enviar" loading="lazy"><figcaption><b>Revisa</b> · antes de enviar</figcaption></figure>
+  <figure><img src="img/j-comercial.webp" alt="Chat · la comercial se presenta" loading="lazy"><figcaption><b>Chat</b> · la comercial se presenta</figcaption></figure>
+  <figure><img src="img/k-texto-libre.webp" alt="Chat · banco de preguntas" loading="lazy"><figcaption><b>Chat</b> · banco de preguntas</figcaption></figure>
+  <figure><img src="img/l-elige-comercial.webp" alt="Chat · elige con quién hablar" loading="lazy"><figcaption><b>Chat</b> · elige con quién hablar</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="capta"><div class="in">
+ <h2>Qué capta antes de que hable con comercial</h2>
+ <p class="lead">Las preguntas cambian según el producto: alto riesgo y «lo que más cuesta» de SSOMA solo salen si eligió SSOMA; GP y GH tienen las suyas.</p>
+ <table class="stack"><thead><tr><th>Dato</th><th>Para qué le sirve a comercial</th><th>Cuándo se pregunta</th></tr></thead><tbody>
+  <tr><td>Productos y módulos</td><td>Arma la demo con lo que de verdad le interesa.</td><td>Siempre</td></tr>
+  <tr><td>Rubro y trabajadores</td><td>Dimensiona la propuesta y elige casos del rubro.</td><td>Siempre</td></tr>
+  <tr><td>Trabajos de alto riesgo (clave)</td><td>Muestra los PETAR que usaría y dice qué tan crítica es su operación.</td><td>Si eligió SSOMA</td></tr>
+  <tr><td>Lo que más le cuesta (hasta 3)</td><td>Abre la demo por su dolor.</td><td>Según el producto</td></tr>
+  <tr><td>Rol</td><td>Sabe si habla con quien decide o con quien usa.</td><td>Siempre</td></tr>
+  <tr><td>Nombre y correo (empresa opcional)</td><td>Contacto principal; el celular lo da WhatsApp.</td><td>Siempre (paso 4 o en el chat)</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band alt" id="arquitectura"><div class="in">
+ <h2>Arquitectura: cuatro piezas, todas sencillas</h2>
+ <p class="lead">El bot no necesita una plataforma nueva: la API oficial de WhatsApp, una página web y un pequeño servicio que une las dos y avisa a comercial.</p>
+ <div class="arq">
+  <div class="wa"><b>1 · WhatsApp Cloud API</b>Recibe el mensaje y manda el saludo. Cada mensaje lleva un solo botón con enlace (la mini web) o hasta 3 botones de respuesta: por eso «Hablar con comercial» va en un segundo mensaje.</div>
+  <div><b>2 · Mini web (myper.com.pe/soluciones)</b>Lee mypi.json y guarda las respuestas. El enlace lleva un código del prospecto para unirlas a su chat.</div>
+  <div><b>3 · Servicio (webhook)</b>Recibe los mensajes y las respuestas, elige comercial por turnos y manda la confirmación y el resumen.</div>
+  <div><b>4 · Aviso a comercial</b>Correo y Teams con la ficha completa y el enlace al chat; el prospecto queda registrado.</div>
+ </div>
+ <p class="nota">El servicio puede vivir en Supabase o en un Worker de Cloudflare, que el equipo ya usa. La mini web es una página estática: se publica igual que el prototipo de SSOMA.</p>
+</div></section>
+
+<section class="band" id="meta"><div class="in">
+ <h2>Lo que hay que tramitar con Meta</h2>
+ <div class="grid">
+  <div class="c"><h3>Verificar la empresa</h3><p>En el Meta Business Manager de Myper, con RUC y documentos. Toma unos días.</p></div>
+  <div class="c"><h3>El número del bot</h3><p>Puede ser uno nuevo o el que ya usa comercial. Si es el de comercial, se activa la «coexistencia» con un proveedor autorizado de Meta: el mismo número en la app de WhatsApp Business y en la API. Se trae el historial reciente (unos 6 meses), algunas funciones de la app quedan limitadas y hay que abrir la app con frecuencia. Conviene confirmarlo con el proveedor antes de decidir.</p></div>
+  <div class="c"><h3>Nombre y foto del perfil</h3><p>El nombre visible será «Myper» (Meta revisa que coincida con la marca) y la foto, Mypi. Mypi se presenta en los mensajes.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="costos"><div class="in">
+ <h2>Costos: unos pocos dólares al mes; lo caro es construirlo</h2>
+ <p class="lead">Desde el 1 de octubre de 2026 Meta cobra cada mensaje que envía la empresa. Los primeros <b>1.000 mensajes de atención al mes</b> (respuestas dentro de las 24 horas) son gratis por número; después, y las plantillas, se pagan con la tarifa de Perú.</p>
+ <table class="stack"><thead><tr><th>Concepto</th><th>Tarifa Perú (US$ por mensaje)</th><th>En el bot</th></tr></thead><tbody>
+  <tr><td>Mensaje de atención (dentro de 24 h)</td><td>0,03 después de los 1.000 gratis del mes</td><td>Mypi envía unos 4 por prospecto</td></tr>
+  <tr><td>Plantilla de utilidad (recordatorio de demo)</td><td>0,03</td><td>Opcional, 1 por prospecto</td></tr>
+  <tr><td>Prospecto que llega por un anuncio «clic a WhatsApp»</td><td>0 durante 7 días</td><td>Todos los mensajes de esa ventana son gratis</td></tr>
+  <tr><td>Agente de IA de Meta (opcional)</td><td>≈ 0,04–0,05 por mensaje</td><td>US$ 2 por millón de tokens; hoy Mypi usa palabras clave, sin costo</td></tr>
+  <tr><td>Plantilla de marketing (campañas)</td><td>0,07</td><td>No se usa en el bot</td></tr>
+ </tbody></table>
+ <div class="grid" style="margin-top:16px">
+  <div class="c"><div class="num">US$ 0</div><p>Meta con hasta unos 250 prospectos al mes (4 mensajes cada uno, dentro de los 1.000 gratis).</p></div>
+  <div class="c"><div class="num">≈ US$ 15–45</div><p>Meta con 300 a 500 prospectos al mes, contando un recordatorio de demo a cada uno.</p></div>
+  <div class="c"><div class="num">US$ 0–25</div><p>Al mes por la mini web y el servicio: caben en la capa gratuita de Cloudflare o en el plan de Supabase que ya se usa.</p></div>
+  <div class="c"><div class="num">Pago único</div><p>Construir la mini web real, el servicio, el aviso a comercial y el trámite con Meta: es el costo principal (horas de desarrollo).</p></div>
+ </div>
+ <p class="nota">Tarifas de la tabla de Meta vigente desde el 1/10/2026, tomadas de sitios que la replican; confirmarlas en el administrador de WhatsApp de Myper. Si se usa un proveedor autorizado (necesario para la coexistencia), puede sumar una cuota mensual propia.</p>
+</div></section>
+
+<section class="band" id="riesgos"><div class="in">
+ <h2>Riesgos y cómo los cubrimos</h2>
+ <table class="stack"><thead><tr><th>Riesgo</th><th>Qué hacemos</th></tr></thead><tbody>
+  <tr><td>El prospecto sale del chat a la mini web y no vuelve</td><td>4 pasos cortos, casi todo con toques, «Hablar con comercial» siempre a mano y aviso a comercial también con lo que alcanzó a llenar.</td></tr>
+  <tr><td>Fuera de horario nadie responde</td><td>Mypi avisa que comercial escribe mañana (o el lunes) a primera hora; el horario va en mypi.json. Si pasan más de 24 horas, comercial responde con una plantilla aprobada (US$ 0,03) o desde la app.</td></tr>
+  <tr><td>Datos personales</td><td>Autorización expresa de la Ley 29733 antes de enviar; el banco de datos de prospectos se declara ante la autoridad.</td></tr>
+  <tr><td>Módulos que cambian</td><td>Se editan en mypi.json; salen del catálogo comercial, sin ofrecer lo que no existe.</td></tr>
+  <tr><td>Demora en la verificación de Meta</td><td>Empezar el trámite al aprobar la propuesta, en paralelo a la construcción.</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band alt" id="medir"><div class="in">
+ <h2>Qué medir desde el primer día</h2>
+ <div class="grid">
+  <div class="c"><h3>Abren la mini web</h3><p>De los que escriben, cuántos tocan «Ver soluciones».</p></div>
+  <div class="c"><h3>Terminan los 4 pasos</h3><p>Y en qué paso abandonan los que no.</p></div>
+  <div class="c"><h3>Tiempo hasta el contacto</h3><p>Desde que confirma hasta que comercial le escribe.</p></div>
+  <div class="c"><h3>Demos y Try Me aprobados</h3><p>Cuántos llegan a demo y a cuántos Myper les crea su prueba.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="pasos"><div class="in">
+ <h2>Siguientes pasos</h2>
+ <table class="stack"><thead><tr><th>Paso</th><th>Quién</th><th>Qué sale</th></tr></thead><tbody>
+  <tr><td>1 · Revisar la simulación y los textos de Mypi</td><td>Bruno, Kelly, Nicole y Omar</td><td>mypi.json aprobado</td></tr>
+  <tr><td>2 · Elegir el número y verificar la empresa en Meta</td><td>Omar y Bruno</td><td>Cuenta de WhatsApp lista</td></tr>
+  <tr><td>3 · Construir la mini web y el servicio</td><td>Desarrollo</td><td>Bot funcionando en pruebas</td></tr>
+  <tr><td>4 · Piloto de dos semanas</td><td>Comercial</td><td>Las métricas de arriba</td></tr>
+ </tbody></table>
+ <p class="nota">Los datos de las capturas son de ejemplo. El Try Me no se ofrece en el chat: sus respuestas se guardan y Myper decide a quién se le crea.</p>
+</div></section>
+
+<footer class="band"><div class="in">Myper · propuesta interna · 10/12/2026</div></footer>
+<script>{
+ document.addEventListener('click', e => { const b = e.target.closest('[data-q="tema"]'); if (!b) return;
+  const t = document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
+  document.documentElement.setAttribute('data-tema', t); try { localStorage.setItem('mypi_tema', t); } catch (x) {} });
+}</script>
+</body>
+</html>
