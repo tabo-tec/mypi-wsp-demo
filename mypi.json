@@ -504,14 +504,14 @@
       "id": "kelly",
       "nombre": "Kelly",
       "correo": "comercial1@myper.com.pe",
-      "foto": "assets/comerciales/kelly.svg",
+      "foto": "assets/comerciales/kelly.jpg",
       "linea": "Asesora comercial"
     },
     {
       "id": "nicole",
       "nombre": "Nicole",
       "correo": "comercial2@myper.com.pe",
-      "foto": "assets/comerciales/nicole.svg",
+      "foto": "assets/comerciales/nicole.jpg",
       "linea": "Asesora comercial"
     }
   ],

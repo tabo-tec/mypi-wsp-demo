@@ -140,7 +140,7 @@ html[data-tema="oscuro"] .b-img{ background-color:#1e3a8a }
 .clave{ display:inline-block; background:#fde047; color:#713f12; font-size:10.5px; font-weight:800; border-radius:6px; padding:2px 6px; margin-right:6px; vertical-align:1px }
 .b-com{ padding-top:6px }
 .b-autor{ font-size:12.5px; font-weight:700; margin-bottom:5px }
-.b-cari{ height:170px; background-size:cover; background-position:center 30%; border-radius:8px }
+.b-cari{ height:170px; background-size:cover; background-position:center 22%; border-radius:8px }
 .campo label small{ font-weight:500; opacity:.7 }
 .fuente{ word-break:break-all; color:var(--azul) }
 .falla{ margin:auto; padding:24px; text-align:center; color:var(--wa-tx2) }
