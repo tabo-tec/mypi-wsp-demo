@@ -209,3 +209,7 @@ html[data-tema="oscuro"] .b-img{ background-color:#1e3a8a }
 .banco-cat button:hover{ border-color:var(--azul); color:var(--azul) }
 .md:not(.on) .md-f{ opacity:.82 }
 .md.on .md-f{ opacity:1 }
+/* pantallas muy angostas (320 px): las rejillas no empujan y los textos largos (correos, empresas) bajan de línea */
+.og-2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) } .og-4{ grid-template-columns:repeat(4,minmax(0,1fr)) }
+.ob-t, .tarj-c, .rev div, .b, .pq-tx{ overflow-wrap:anywhere }
+@media (max-width:360px){ .ob-v{ font-size:10.5px; padding:6px 2px } .ob{ font-size:12px; padding:6px 7px } .web-c{ padding:12px 12px 16px } }

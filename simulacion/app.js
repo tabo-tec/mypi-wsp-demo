@@ -15,7 +15,10 @@
   'use strict';
   var J = null, E = null, tel = document.getElementById('tel'), capaChat = null, capaWeb = null;
   var PERFIL = { celular: '+51 987 654 321' };   // WhatsApp siempre da el celular; el nombre del perfil no es confiable (Bruno), se pregunta
-  var CFG = (function () { var q = /[?&]config=([^&]+)/.exec(location.search); return q ? decodeURIComponent(q[1]) : null; })();
+  // ?config= solo acepta un mypi.json del mismo sitio o de *.myper.com.pe por https: así nadie puede armar un enlace
+  // que muestre textos o imágenes suyos con la marca de Myper (auditoría Team atómico, 11/12/2026)
+  function configPermitida(u) { try { var x = new URL(u, location.href); return x.origin === location.origin || (x.protocol === 'https:' && /(^|\.)myper\.com\.pe$/.test(x.hostname)); } catch (e) { return false; } }
+  var CFG = (function () { var q = /[?&]config=([^&]+)/.exec(location.search); if (!q) return null; var u = decodeURIComponent(q[1]); if (configPermitida(u)) return u; console.warn('config no permitida, se usa la de siempre:', u); return null; })();
   var FUENTE = new URL(CFG || '../mypi.json', location.href).href;   // de dónde se lee todo (un enlace)
   var BASE = new URL('.', FUENTE).href;                              // las imágenes van junto al archivo
   var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,9 +46,9 @@
   // por turnos: cada prospecto nuevo va al siguiente comercial (con respaldo en memoria si el navegador bloquea el almacenamiento)
   var turnoMem = 0;
   function siguienteComercial() {
-    var n = turnoMem; try { n = +localStorage.getItem('mypi_turno') || turnoMem; } catch (e) { }
+    var n = turnoMem; try { n = +localStorage.getItem('mypi_turno') || turnoMem; } catch (e) { /* almacenamiento bloqueado: turno en memoria */ }
     turnoMem = n + 1;
-    try { localStorage.setItem('mypi_turno', String(n + 1)); } catch (e) { }
+    try { localStorage.setItem('mypi_turno', String(n + 1)); } catch (e) { /* almacenamiento bloqueado: turno en memoria */ }
     return J.comerciales[n % J.comerciales.length];
   }
   function txt(clave, extra) { return llenar(J.mensajes[clave] || '', extra); }
@@ -189,13 +192,13 @@
     var r = {}; preguntasVisibles().forEach(function (q) { if (E.resp[q.id] != null) r[q.id] = E.resp[q.id]; });
     var pr = { fecha: new Date().toISOString(), nombre: E.contacto.nombre, correo: E.contacto.correo, empresa: E.contacto.empresa, celular: PERFIL.celular, producto: E.prod, modulos: E.mods.slice(), medida: E.medida, respuestas: r, comercial: E.comercial.nombre, tryme: 'pendiente' };
     PROSPECTOS.unshift(pr);
-    try { var L = JSON.parse(localStorage.getItem('mypi_prospectos') || '[]'); L.unshift(pr); localStorage.setItem('mypi_prospectos', JSON.stringify(L.slice(0, 50))); } catch (e) { }
+    // los datos personales (nombre, correo, celular) quedan solo en memoria: no se guardan en el navegador
   }
 
   /* ---------- acciones ---------- */
   function accion(a) {
     var p = a.split(':');
-    if (a === 'tema') { var t = document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro'; document.documentElement.setAttribute('data-tema', t); try { localStorage.setItem('mypi_tema', t); } catch (e) { } return; }
+    if (a === 'tema') { var t = document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro'; document.documentElement.setAttribute('data-tema', t); try { localStorage.setItem('mypi_tema', t); } catch (e) { /* almacenamiento bloqueado: el tema no se recuerda */ } return; }
     if (a === 'reiniciar') { iniciar(); return; }
     if (a === 'mandar') { mandar(); return; }
     if (p[0] === 'banco') { var r0 = J.respuestas[+p[1]]; if (E.vista !== 'chat') { E.vista = 'chat'; pintarWeb(); } E.borrador = r0.ejemplo; pintarChat(); var inp = capaChat.querySelector('.wa-in'); inp.focus(); return; }

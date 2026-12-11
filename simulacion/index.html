@@ -2,6 +2,8 @@
 <html lang="es" data-tema="claro">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.myper.com.pe; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -9,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Myper">
 <meta name="theme-color" content="#f0f2f5">
 <title>Mypi en WhatsApp · simulación</title>
-<script>try{ var t=localStorage.getItem('mypi_tema'); if(t) document.documentElement.setAttribute('data-tema', t); }catch(e){}</script>
+<script src="tema.js"></script>
 <link rel="apple-touch-icon" href="../assets/icono_180.png">
 <link rel="icon" type="image/png" href="../assets/icono_192.png">
 <link rel="manifest" href="manifest.webmanifest">
